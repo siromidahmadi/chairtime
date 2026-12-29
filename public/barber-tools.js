@@ -1,6 +1,6 @@
 const privateMode=()=>key.startsWith('private:')||key.startsWith('session:')
 const bookLink=()=>location.origin+'/'+slug[index]
-const styles=()=>Object.keys(servicePrices).map(s=>'<option>'+s+'</option>').join('')
+const styles=()=>Object.keys(servicePrices).map(s=>'<option value="'+s+'">'+s+'</option>').join('')
 function refreshNames(){
  team.forEach((p,i)=>{
   names[i]=p.name
@@ -15,7 +15,7 @@ async function profiles(){
  await loadTeam();refreshNames()
 }
 function editBarber(){
- if(!privateMode())return alert('Sign in with your private barber code to edit your profile.')
+ if(!privateMode())return alert(ChairLanguage.tr('Sign in with your private barber code to edit your profile.'))
  const p=structuredClone(team[index]);delete p.reviews
  const d=modal('My barber profile',`<label>Name<input id=editName maxlength=40></label><label>Specialty<input id=editBio maxlength=60></label>
  <details><summary>Profile photo & portfolio</summary><p>Upload photos you have permission to publish. Images are cropped square.</p>
@@ -75,13 +75,13 @@ function editBarber(){
 }
 function walkIn(){
  const p=team[index],day=today(),slots=openHours(p,day).map(h=>index+'-'+day+'-'+h).filter(slot=>!rows.some(r=>r.slot===slot))
- if(!slots.length)return alert('No open times today.')
+ if(!slots.length)return alert(ChairLanguage.tr('No open times today.'))
  const d=modal('Walk-in · Today','<label>Nickname<input maxlength=32 id=walkName></label><label>Service<select id=walkService>'+styles()+'</select></label><label>Open time<select id=walkTime></select></label><button id=addWalk class=primary>Add walk-in</button>')
  for(const slot of slots)$('walkTime').add(new Option(time(+slot.slice(-2)),slot))
  $('addWalk').onclick=()=>{const values={action:'walk',service:$('walkService').value,nickname:$('walkName').value||'Walk-in',slot:$('walkTime').value};d.close();$('todayBtn').click();sync(values)}
 }
 function clients(){
- if(!privateMode())return alert('Use your private barber code to open client history.')
+ if(!privateMode())return alert(ChairLanguage.tr('Use your private barber code to open client history.'))
  const d=modal('Clients','<p>Visits are grouped by customer account. Guest visits stay separate.</p>')
  const groups=new Map()
  for(const r of rows.filter(r=>r.status!=='blocked').slice().reverse()){
@@ -92,7 +92,7 @@ function clients(){
    group.append(title);d.append(group);groups.set(id,group)
   }
   const line=document.createElement('p')
-  line.textContent=full(dateOf(r))+' · '+r.service+' · '+r.status+(r.note?' · '+r.note:'')
+  line.translate=false;line.textContent=full(dateOf(r))+' · '+ChairLanguage.tr(r.service)+' · '+ChairLanguage.tr(r.status)+(r.note?' · '+r.note:'')
   groups.get(id).append(line)
  }
 }

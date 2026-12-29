@@ -328,9 +328,9 @@ export function BookingCalendar({
     date: DateParts,
   ) => {
     const step =
-      event.key === "ArrowLeft"
+      event.key === (document.dir==="rtl"?"ArrowRight":"ArrowLeft")
         ? -1
-        : event.key === "ArrowRight"
+        : event.key === (document.dir==="rtl"?"ArrowLeft":"ArrowRight")
           ? 1
           : event.key === "ArrowUp"
             ? -7
@@ -373,9 +373,9 @@ export function BookingCalendar({
     if (enabled.length === 0) return;
     const index = enabled.indexOf(slot);
     let nextIndex: number | null = null;
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+    if (event.key === (document.dir==="rtl"?"ArrowLeft":"ArrowRight") || event.key === "ArrowDown") {
       nextIndex = (index + 1) % enabled.length;
-    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+    } else if (event.key === (document.dir==="rtl"?"ArrowRight":"ArrowLeft") || event.key === "ArrowUp") {
       nextIndex = (index - 1 + enabled.length) % enabled.length;
     } else if (event.key === "Home") {
       nextIndex = 0;
@@ -623,7 +623,7 @@ export function BookingCalendar({
                                     selected && "font-medium text-primary-foreground",
                                   )}
                                 >
-                                  {date.day}
+                                  {date.day.toLocaleString(locale)}
                                 </span>
                                 {!closed && !selected ? (
                                   <span

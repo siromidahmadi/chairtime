@@ -43,10 +43,13 @@ aside{padding:0;border:0;min-width:0}
 #contact p,#smsStatus{font-size:12px;line-height:1.5;margin:10px 0}
 #contact input:not([type=checkbox]){width:100%;padding:10px;border:1px solid #fff3;background:#252427;border-radius:10px;font-size:16px;margin:5px 0}
 </style><link rel="stylesheet" href="/bookings.css">
-<link rel=stylesheet href=/accounts.css><header><strong>Chair<em>Time</em></strong><nav id=memberNav><button onclick="favoritePanel()">♡ Favorites</button><button id=memberButton onclick="profileDialog()">My profile</button></nav><div id="myBookings"></div></header>
+<link rel=stylesheet href=/accounts.css><link rel=stylesheet href=/language.css><header><strong>Chair<em>Time</em></strong><nav id=memberNav><button onclick="favoritePanel()">♡ Favorites</button><button id=memberButton onclick="profileDialog()">My profile</button></nav><div id="myBookings"></div><select id="language" dir="ltr" aria-label="Language" translate="no"><option value="en" lang="en">English</option><option value="fa" lang="fa">فارسی</option><option value="es" lang="es">Español</option></select></header><script src="/language.js"></script>
 <main><h1>Choose your <em>barber.</em></h1><p>Explore their work and choose from 50 cuts and services.</p><div class=deck id=deck></div>
 <div class=controls><button class=arrow aria-label="Previous barber" onclick="move(-1)">←</button><button class=cta id=profile onclick="showProfile()"></button><button class=arrow aria-label="Next barber" onclick="move(1)">→</button></div></main>
-<footer><span>Mon–Sat &nbsp; 10 AM – 6 PM PT</span><span>Demo shop · No real appointments</span> · <a style="color:#ffa088" href="/barber.html">Barber sign in</a><a style="color:#ffa088" href="/owner">Shop owner</a></footer>
+<footer class="staff-links">
+<a class="staff-link" href="/barber.html"><span>Barber sign in</span></a>
+<a class="staff-link" href="/owner"><span>Shop owner</span></a>
+</footer>
 <dialog id=box><nav><small id=titlebar></small><button aria-label="Close" onclick="box.close()">✕</button></nav><section id=panel></section><div id=msg role=status></div></dialog>
 <script src="/shared.js"></script><script src="/calendar.js"></script>
 <script src="/contact.js"></script><script src="/menu.js"></script>
@@ -54,17 +57,17 @@ aside{padding:0;border:0;min-width:0}
 const people=[['Dr. Ray','Classic cuts','Low fade','Slick back'],['Jordan Lee','Texture & styling','Textured crop','Modern mullet'],['Miles Brooks','Fades & lineups','Curly fade','Wave taper']]
 let current=0,slide=0,start,day,hour,service,taken=[],busy=false
 const photo=i=>i===0?'<span class="photo" style="background:center/cover url(/dr-ray.jpeg)"></span>':'<span class="photo" style="background-position:'+i%3*50+'% '+Math.floor(i/3)*50+'%"></span>'
-people.forEach(([name,skill],i)=>deck.insertAdjacentHTML('beforeend','<button onclick="pick('+i+')">'+photo(i)+'<span class=caption><b>'+name+'</b>'+skill+'<i>↗</i></span></button>'))
+people.forEach(([name,skill],i)=>deck.insertAdjacentHTML('beforeend','<button onclick="pick('+i+')">'+photo(i)+'<span class=caption><b translate=no>'+name+'</b>'+skill+'<i>↗</i></span></button>'))
 function move(n){current=(current+n+3)%3;[...deck.children].forEach((el,i)=>el.className='card '+['active','right','left'][(i-current+3)%3]);profile.textContent='View '+(current===0?people[current][0]:people[current][0].split(' ')[0])+'’s profile ↗';slide=0}
 move(0)
 function pick(i){if(i===current)showProfile();else move(i-current)}
 deck.ontouchstart=e=>start=e.touches[0].clientX
 deck.ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>40)move(dx<0?1:-1)}
-document.onkeydown=e=>{if(document.querySelector('.my-sheet')||e.target.id==="times"||e.defaultPrevented)return;let d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d&&e.target.tagName!=='SELECT'){if(document.querySelector('.account-panel[open]'))return;if(!box.open)move(d);else if(titlebar.textContent==='Portfolio')showProfile(d)}}
+document.onkeydown=e=>{if(document.querySelector('.my-sheet')||e.target.id==="times"||e.defaultPrevented)return;let d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d&&e.target.tagName!=='SELECT'){if(document.querySelector('.account-panel[open]'))return;if(!box.open)move(d);else if(document.getElementById('work'))showProfile(d)}}
 function view(title,html){titlebar.textContent=title;panel.innerHTML=html;msg.textContent='';box.showModal()}
 const services=Object.keys(servicePrices), prices=Object.values(servicePrices),api='/api/book'
 const dates=()=>Array.from({length:14},(_,i)=>new Date(Date.parse(new Date().toLocaleDateString('sv-SE',{timeZone:'America/Los_Angeles'}))+(i+1)*86400000)).filter(d=>d.getUTCDay())
-const format=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',timeZone:'UTC'})
+const format=d=>d.toLocaleDateString(ChairLanguage.locale,{weekday:'long',month:'short',day:'numeric',timeZone:'UTC'})
 const time=h=>(h%12||12)+(h<12?' AM':' PM')
 
 
@@ -142,7 +145,7 @@ async function refresh(){
  const booked=Object.fromEntries(days.map(d=>[d,hours.filter(h=>!openHours(team[barber],d).includes(h)||taken.includes(barber+'-'+d+'-'+h)).map(time)]))
  const first=days.find(d=>booked[d].length<hours.length)
  if(!first){host.textContent='Fully booked for the next two weeks. Try another barber.';return}
- options={title:'Choose a date and time',description:'Next 14 days · Pacific time',duration:60,slots:hours.map(time),booked,
+ options={locale:ChairLanguage.locale,title:'Choose a date and time',description:'Next 14 days · Pacific time',duration:60,slots:hours.map(time),booked,
  today:new Date().toLocaleDateString('sv-SE',{timeZone:'America/Los_Angeles'}),
  defaultDate:first,minDate:days[0],maxDate:days.at(-1),availableWeekdays:[1,2,3,4,5,6],
  timezoneNote:'Los Angeles · Pacific time',onRestart:()=>{lockService(false);refresh()},onDateChange:()=>msg.textContent='',onTimeChange:()=>msg.textContent='',

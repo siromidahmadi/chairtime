@@ -6,13 +6,14 @@ import {CalendarDays, X, CalendarPlus} from 'lucide-react'
 
 type Ticket={amount?:number,rating?:number,callback?:string,slot:string,id:string,service:string}
 type Props={names:string[],prices:Record<string,number>,read:()=>Ticket[],book:()=>void}
-const date=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
+
 const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'America/Los_Angeles'})
 const upcoming=(t:Ticket)=>{
  const hour=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hourCycle:'h23',hour:'2-digit'}).format(new Date())
  return t.slot.slice(2)>=today()+'-'+hour
 }
 function Bookings({read,names,prices,book}:Props){
+ const date=new Intl.DateTimeFormat(window.ChairLanguage.locale,{weekday:'long',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
  const [open,show]=useState(false)
  const [items,setItems]=useState<Ticket[]>([])
  const [states,setStates]=useState<Record<string,string>>({})
@@ -71,7 +72,7 @@ function Bookings({read,names,prices,book}:Props){
       const invoke=(action:string)=>{show(false);setTimeout(()=>window.dispatchEvent(new CustomEvent('visitAction',{detail:{t,action}})),400)}
       return <article key={t.id}>
        <div className="my-face" style={i===0?{background:'center/cover url(/dr-ray.jpeg)'}:{backgroundPosition:i*50+'% 0%'}}/>
-       <div className="my-info"><b>{t.service}</b><div>{names[i]} · #{t.id.slice(0,8)}</div>
+       <div className="my-info"><b>{t.service}</b><div><bdi translate="no">{names[i]}</bdi> · #{t.id.slice(0,8)}</div>
         <div>{date.format(new Date(t.slot.slice(2,12)+'T12:00Z'))} · {h%12||12} {h>=12?'PM':'AM'}</div>
         <div className="my-status"><span>{status||'Checking…'}</span>
         {status==='confirmed'&&ask!==t.id&&<button onClick={()=>setAsk(t.id)}>Cancel</button>}</div>

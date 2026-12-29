@@ -14,7 +14,7 @@ async function loginCustomer(token){
  customerKey=token;localStorage.chairClient=token;member=result.profile
  const prior=saved()
  storeTickets(result.tickets.map(t=>({...prior.find(a=>a.id===t.id),...t})))
- elBy('memberButton').textContent=member.name||'My profile'
+ elBy('memberButton').translate=!member.name;elBy('memberButton').textContent=member.name||'My profile'
 }
 function profileDialog(){
  const d=modal(member?'My profile':'Customer account',member?
@@ -35,21 +35,21 @@ function profileDialog(){
  elBy('given').value=member.name;elBy('mobile').value=member.phone;elBy('notes').value=member.note
  d.querySelector('code').textContent=customerKey
  elBy('leave').onclick=()=>{
-  if(!confirm('Keep your private code to sign back in. Sign out now?'))return
+  if(!confirm(ChairLanguage.tr('Keep your private code to sign back in. Sign out now?')))return
   localStorage.removeItem(ticketKey());delete localStorage.chairClient;location.href='/chair'
  }
  elBy('saveMember').onclick=async()=>{
   const num=elBy('mobile').value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'')
   if(num&&!/^[2-9]\d{9}$/.test(num))return say('Enter a US phone number.')
   const next={...member,name:elBy('given').value.trim(),phone:num?'+1'+num:'',note:elBy('notes').value}
-  try{await accountRequest(customerKey,next);member=next;elBy('memberButton').textContent=next.name||'My profile';d.close()}catch(e){say(e.message)}
+  try{await accountRequest(customerKey,next);member=next;elBy('memberButton').translate=!next.name;elBy('memberButton').textContent=next.name||'My profile';d.close()}catch(e){say(e.message)}
  }
 }
 const favorites=()=>member?.favorites||JSON.parse(localStorage.chairFavorites||'[]')
 async function favorite(id){
  const items=favorites(),next=items.includes(id)?items.filter(i=>i!==id):[...items,id]
  if(member){
-  try{await accountRequest(customerKey,{...member,favorites:next});member.favorites=next}catch{alert('Could not save favorite.');return}
+  try{await accountRequest(customerKey,{...member,favorites:next});member.favorites=next}catch{alert(ChairLanguage.tr('Could not save favorite.'));return}
  }else localStorage.chairFavorites=JSON.stringify(next)
  markFavorites()
 }
@@ -77,7 +77,7 @@ function extras(){
  elBy('refFile').onchange=async e=>{
   const img=elBy('refPreview');img.hidden=true
   if(!e.target.files.length)return
-  try{img.src=await shrink(e.target.files[0]);img.hidden=false}catch(err){alert(err.message)}
+  try{img.src=await shrink(e.target.files[0]);img.hidden=false}catch(err){alert(ChairLanguage.tr(err.message))}
  }
  if(member){elBy('firstName').value=member.name;elBy('cell').value=member.phone;elBy('preference').value=member.note}
  const reviews=team[current].reviews

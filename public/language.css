@@ -1,0 +1,41 @@
+header{flex-wrap:wrap}
+#language{width:auto;margin:0;appearance:auto;border-radius:99px;background:#1d1c22;color:#fafafa;border:1px solid #ffffff30;font:600 14px system-ui;padding:9px 12px;cursor:pointer;color-scheme:dark}
+#language:focus-visible,.staff-link:focus-visible{outline:3px solid #ff987c;outline-offset:4px}
+footer.staff-links{display:flex;justify-content:center;flex-flow:row wrap;gap:14px;padding:20px 10px 32px}
+.staff-link{isolation:isolate;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;overflow:hidden;min-height:48px;padding:10px 25px;border-radius:99px;border:1px solid #ffffff45;color:#faf9f7;font:650 15px system-ui;text-decoration:none;transition:color .35s,border-color .35s}
+.staff-link:before{content:"";width:9px;height:9px;border-radius:50%;background:#ff927a;transition:transform .5s cubic-bezier(.65,0,.35,1);z-index:-1}
+.staff-link:after{content:'↗';position:absolute;inset-inline-end:15px;transform:translateY(180%);transition:transform .4s}
+.staff-link span{transition:transform .4s}
+.staff-link:is(:hover,:focus-visible){color:#21100c;border-color:#ff927a}
+.staff-link:is(:hover,:focus-visible):before{transform:scale(52)}
+.staff-link:is(:hover,:focus-visible) span{transform:translateX(-17px)}
+.staff-link:is(:hover,:focus-visible):after{transform:translateY(0)}
+html[dir=rtl] .staff-link:is(:hover,:focus-visible) span{transform:translateX(17px)}
+html[dir=rtl] .staff-link:after{content:'↖'}
+html[dir=rtl] :is(h1,h2,strong,small,.caption b,.cta,.my-info){letter-spacing:normal;line-height:1.5;font-family:Tahoma,system-ui,sans-serif}
+html[dir=rtl] :is(.card,.split #work,.my-info,article,.meta,.account-panel){text-align:start}
+html[dir=rtl] :is(.controls,#work nav,.deck,.strip){direction:ltr}
+html[dir=rtl] :is(.caption,.cta,.look,.thumb){direction:rtl}
+html[dir=rtl] .call,code,input[type=tel],input[type=password],input[inputmode=numeric],.price,.counter{direction:ltr;unicode-bidi:isolate}
+html[lang=es] main h1{font-size:clamp(35px,5.6vw,76px)}
+html[dir=rtl] main h1{font-size:clamp(32px,5.2vw,72px)}
+header:has(#memberNav) p,main>p{padding-inline:14px}
+@media(max-width:830px){
+ header:has(#memberNav){gap:8px;justify-content:space-between}
+ #memberNav{order:4;width:100%;justify-content:center}
+}
+@media(max-width:540px){
+ header:has(#memberNav){display:grid;grid-template-columns:1fr auto}
+ #memberNav{grid-column:1/-1;order:2}
+ #myBookings{grid-column:1/-1;order:3;justify-self:center}
+ #memberNav button{padding:5px 8px}
+ .staff-link{padding:10px 19px;gap:8px;font-size:14px}
+ footer.staff-links{gap:9px}
+ .staff-link:is(:hover,:focus-visible) span{transform:translateX(-13px)}
+ html[dir=rtl] .staff-link:is(:hover,:focus-visible) span{transform:translateX(13px)}
+ .staff-link:after{inset-inline-end:8px}
+ #login h1{font-size:32px}
+ .my-sheet{padding-inline:14px}
+ .my-info{min-width:0;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){.staff-link,.staff-link span,.staff-link:before,.staff-link:after{transition:none}}

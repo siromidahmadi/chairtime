@@ -1,7 +1,9 @@
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()))
 self.addEventListener('push',event=>event.waitUntil((async()=>{
  const tabs=await clients.matchAll({type:'window',includeUncontrolled:true})
- await self.registration.showNotification('ChairTime',{body:'Schedule alert · Tap to open your dashboard.',tag:'chairtime-booking',renotify:true})
+ const language=await (await caches.open('staff-route')).match('/language')
+ const body=({fa:'اعلان نوبت · برای دیدن پنل بزنید.',es:'Aviso de agenda · Toca para abrir tu panel.'})[await language?.text()]||'Schedule alert · Tap to open your dashboard.'
+ await self.registration.showNotification('ChairTime',{body,tag:'chairtime-booking',renotify:true})
  for(const tab of tabs)tab.postMessage('chairtime-delivered')
 })()))
 self.addEventListener('notificationclick',e=>{

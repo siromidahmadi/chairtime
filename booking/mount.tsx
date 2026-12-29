@@ -8,7 +8,8 @@ export function mount(host:HTMLElement){
  style.textContent=String(css)
  const container=document.createElement('div')
  shadow.append(style,container)
+ const stop=window.ChairLanguage.watch(shadow)
  const root=createRoot(container)
- return {update:(props:React.ComponentProps<typeof Calendar>)=>root.render(<Calendar {...props}/>),destroy:()=>root.unmount()}
+ return {update:(props:React.ComponentProps<typeof Calendar>)=>root.render(<Calendar {...props}/>),destroy:()=>{stop();root.unmount()}}
 }
 export {bookings} from './Bookings'

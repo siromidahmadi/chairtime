@@ -43,20 +43,20 @@ async function reschedule(t,staffKey){
   const free=openHours(p,day).filter(h=>!taken.includes(i+'-'+day+'-'+h))
   if(!free.length)continue
   const group=document.createElement('details')
-  const label=new Date(day+'T12:00Z').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',timeZone:'UTC'})
+  const label=new Date(day+'T12:00Z').toLocaleDateString(ChairLanguage.locale,{weekday:'long',month:'short',day:'numeric',timeZone:'UTC'})
   group.innerHTML='<summary>'+label+' · '+free.length+' open</summary>'
   for(const h of free){
    const button=document.createElement('button')
    button.textContent=(h%12||12)+(h>=12?' PM':' AM')
    button.onclick=async()=>{
     const to=i+'-'+day+'-'+h
-    if(!confirm('Move to '+label+' at '+button.textContent+' Pacific?'))return
+    if(!confirm(ChairLanguage.tr('Move to {0} at {1} Pacific?',label,button.textContent)))return
     try{
      const r=await fetch(staffKey?'/api/barber':'/api/book',{method:'PATCH',headers:{'Content-Type':'application/json',...(staffKey?{'x-barber':staffKey}:{'x-ticket':t.id})},body:JSON.stringify({action:'move',slot:t.slot,id:t.id,to})})
      if(!r.ok)throw Error()
      d.close()
      if(staffKey)sync()
-     else{storeTickets(saved().map(x=>x.id===t.id?{...x,slot:to}:x));alert('Appointment moved. Replace any calendar reminder with the new date.')}
+     else{storeTickets(saved().map(x=>x.id===t.id?{...x,slot:to}:x));alert(ChairLanguage.tr('Appointment moved. Replace any calendar reminder with the new date.'))}
     }catch{d.querySelector('.feedback').textContent='Could not move this visit. Refresh and check availability.'}
    }
    group.append(button)

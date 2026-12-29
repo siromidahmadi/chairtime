@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id),owner=!$('who')
 const names=['Dr. Ray','Jordan Lee','Miles Brooks']
 const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'America/Los_Angeles'})
 const dateOf=r=>r.slot.slice(2,12),by=r=>Number(r.slot[0])
-const full=d=>new Date(d+'T12:00Z').toLocaleDateString('en-US',{dateStyle:'full',timeZone:'UTC'})
+const full=d=>new Date(d+'T12:00Z').toLocaleDateString(ChairLanguage.locale,{dateStyle:'full',timeZone:'UTC'})
 const time=h=>(h%12||12)+(h>=12?' PM':' AM')
 const price=r=>r.amount??servicePrices[r.service]
 const sum=items=>'$'+items.reduce((s,r)=>s+price(r),0).toLocaleString('en-US')
@@ -13,8 +13,8 @@ function btn(label,fn){
  el.textContent=label;el.onclick=fn;return el
 }
 function action(r,a){
- const text=labels[a]+' · '+names[by(r)]+' · '+full(dateOf(r))+' · '+time(+r.slot.slice(-2))
- if(confirm(text+(a==='paid'?' · '+sum([r])+' received at the shop':'')+'?'))sync({slot:r.slot,id:r.id,action:a})
+ const text=ChairLanguage.tr(labels[a])+' · '+names[by(r)]+' · '+full(dateOf(r))+' · '+ChairLanguage.translate(time(+r.slot.slice(-2)))
+ if(confirm(text+(a==='paid'?' · '+sum([r])+' '+ChairLanguage.tr('received at the shop'):'')+'?'))sync({slot:r.slot,id:r.id,action:a})
 }
 function draw(){
  const now=today(),day=view==='today'?now:$('picker').value
@@ -60,7 +60,7 @@ function draw(){
   el.innerHTML='<time>'+full(dateOf(r))+'<span>'+time(+r.slot.slice(-2))+'</span></time><div class=meta><strong></strong><span></span><span></span></div><div class=price>'+sum([r])+'</div>'
   const meta=el.querySelector('.meta')
   meta.children[0].textContent=r.service
-  meta.children[1].textContent=(owner?names[by(r)]+' · ':'')+(r.nickname||'Guest')+' · #'+r.id.slice(0,8)
+  meta.children[1].translate=false;meta.children[1].textContent=(owner?names[by(r)]+' · ':'')+(r.nickname||ChairLanguage.tr('Guest'))+' · #'+r.id.slice(0,8)
   if(r.client){
    if(r.client.name)meta.children[1].textContent+=(r.client.name?' · '+r.client.name:'')
    if(r.client.phone){
@@ -69,7 +69,7 @@ function draw(){
     link.textContent=r.client.phone+(r.client.verified?' · Verified':r.client.manual?' · Confirmed by shop':' · Unverified')
     meta.append(link)
     if(owner&&r.client.manualText&&(r.client.manual||r.client.verified)){
-     const message='ChairTime reminder: Your visit with '+names[by(r)]+' is booked for '+full(dateOf(r))+' at '+time(+r.slot.slice(-2))+' Pacific. Pay at the shop.'
+     const message=ChairLanguage.tr('ChairTime reminder: Your visit with {0} is booked for {1} at {2} Pacific. Pay at the shop.',names[by(r)],full(dateOf(r)),ChairLanguage.translate(time(+r.slot.slice(-2))))
      const draft=document.createElement('details')
      draft.innerHTML='<summary>Prepare reminder text</summary><p></p><a>Open Messages</a><span>Review before sending. Carrier rates may apply.</span>'
      draft.querySelector('p').textContent=message
@@ -77,7 +77,7 @@ function draw(){
      meta.append(draft)
     }
     if(owner&&!r.client.verified&&!r.client.manual)meta.append(btn('Verify by call',()=>{
-     const code=prompt('Call the listed number first. Ask for the six-digit code under My appointments.')
+     const code=prompt(ChairLanguage.tr('Call the listed number first. Ask for the six-digit code under My appointments.'))
      if(code)sync({action:'callback',slot:r.slot,id:r.id,code:code.trim()})
     }))
    }
@@ -87,7 +87,7 @@ function draw(){
   if(r.reference){const img=new Image();img.src=r.reference;img.className='reference';img.alt='Haircut reference';meta.append(img)}
   if(r.status==='no-show')meta.children[2].textContent='No-show'
   if(!owner&&privateMode()&&r.status==='confirmed'){
-   el.append(btn('Move',()=>reschedule(r,key)),btn('No-show',()=>{if(confirm('Mark this visit as missed?'))sync({action:'absent',slot:r.slot,id:r.id})}))
+   el.append(btn('Move',()=>reschedule(r,key)),btn('No-show',()=>{if(confirm(ChairLanguage.tr('Mark this visit as missed?')))sync({action:'absent',slot:r.slot,id:r.id})}))
   }
   const actions=r.status==='no-show'||!owner&&!privateMode()?[]:r.status==='confirmed'?['cancel','complete']:r.paid?(owner?['undo']:[]):['paid']
   for(const a of actions){
@@ -164,3 +164,5 @@ $('picker').onchange=()=>{view=$('picker').value?'date':'upcoming';draw()}
 $('todayBtn').onclick=()=>{view='today';draw()}
 $('upcoming').onclick=()=>{view='upcoming';$('picker').value='';draw()}
 setInterval(()=>{if(index>=0&&!document.hidden)sync()},15000)
+
+window.addEventListener('chair-language',()=>{if(index>=0)draw()})

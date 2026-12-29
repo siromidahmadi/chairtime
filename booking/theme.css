@@ -19,3 +19,9 @@ button:focus-visible{outline:2px solid #ff947d;outline-offset:1px}
 @keyframes appear{from{opacity:.3;transform:translateY(6px)}}
 @media(prefers-reduced-motion:no-preference){[role=rowgroup],[role=radiogroup],[data-state=confirmed] dl,[aria-selected=true] span{animation:appear .23s ease-out}}
 @media(max-width:480px){[data-slot=booking-calendar]{padding:9px;gap:12px}[role=gridcell]{height:32px}button:last-child:only-of-type{min-height:40px}}
+:host-context([dir=rtl]) button svg:not(:only-child){margin-inline:3px}
+:host-context([dir=rtl]) button[aria-label] svg{transform:scaleX(-1)}
+[role=columnheader]{font-size:11px;overflow:hidden}
+[role=grid] button:disabled{cursor:default}
+[data-slot=booking-calendar] button{white-space:normal;height:auto;min-height:36px}
+@media(max-width:580px){[data-slot=booking-calendar]>div{flex-wrap:wrap}}
