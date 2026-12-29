@@ -1,0 +1,21 @@
+@import "tailwindcss" source(none);
+@source "./Calendar.tsx";
+@theme {
+ --color-card:#19191f;
+ --color-card-foreground:#fff;
+ --color-primary:#ff927a;
+ --color-primary-foreground:#20100d;
+ --color-muted:#35343d;
+ --color-muted-foreground:#c2beca;
+ --color-ring:#ff997d;
+ --color-background:#111116;
+ --color-foreground:#fafafa;
+}
+:host{display:block;font:16px system-ui;color:#fff}
+*{border-color:#ffffff26}
+button:enabled{cursor:pointer}
+button[aria-label$="month"]:disabled{opacity:.25}
+button:focus-visible{outline:2px solid #ff947d;outline-offset:1px}
+@keyframes appear{from{opacity:.3;transform:translateY(6px)}}
+@media(prefers-reduced-motion:no-preference){[role=rowgroup],[role=radiogroup],[data-state=confirmed] dl,[aria-selected=true] span{animation:appear .23s ease-out}}
+@media(max-width:480px){[data-slot=booking-calendar]{padding:9px;gap:12px}[role=gridcell]{height:32px}button:last-child:only-of-type{min-height:40px}}

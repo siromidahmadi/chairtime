@@ -8,6 +8,13 @@
       "when": 1798514441116,
       "tag": "0000_exotic_khan",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1798515016314,
+      "tag": "0001_absurd_guardsmen",
+      "breakpoints": true
     }
   ]
 }

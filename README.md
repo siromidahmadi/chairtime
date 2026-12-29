@@ -2,7 +2,13 @@
 
 [Live demo](https://chairtime-la.sir-omidahmadi.chatgpt.site)
 
-One fictional shop with generated photos. Use npm install, npm run build and the local D1 migration instructions below with drizzle/0000_exotic_khan.sql. Run npm run dev. Edit public/chair.html for the UI.
+ChairTime is a single-shop demo with generated photos. Customers can browse styles and manage appointments at [/chair](https://chairtime-la.sir-omidahmadi.chatgpt.site/chair). The [barber dashboard](https://chairtime-la.sir-omidahmadi.chatgpt.site/barber) shows schedules and completed service totals. These totals do not track payments.
+
+Run `npm ci` and `npm run build`. Apply both D1 migrations in order using the local instructions below, starting with `drizzle/0000_exotic_khan.sql` and then `drizzle/0001_absurd_guardsmen.sql`. Run `npm run dev`.
+
+Edit the customer and barber screens in `public/chair.html` and `public/barber.html`. After changing the React calendar or appointments drawer in `booking/`, run `node scripts/calendar.mjs`. After changing prices in `lib/services.json`, run `node scripts/service-menu.mjs`. Commit the updated browser bundles.
+
+The phone-based demo codes do not verify ownership. Replace them with authenticated accounts before using real customer information.
 
 # vinext-starter
 

@@ -1,0 +1,28 @@
+.my-trigger,.my-top,.my-top h2,.my-actions,.my-actions button,.my-sum,.my-status{display:flex;align-items:center;gap:9px}
+.my-trigger span{border-radius:20px;background:#ff947e;color:#25100c;padding:2px 7px}
+.my-overlay{position:fixed;inset:0;z-index:50;background:#060509b5;backdrop-filter:blur(7px)}
+.my-sheet{position:fixed;bottom:0;left:0;right:0;z-index:51;margin:auto;width:min(100%,570px);max-height:92dvh;display:flex;flex-direction:column;background:#17171c;color:#fff;border:1px solid #ffffff21;border-radius:25px 25px 0 0;box-shadow:0 -15px 65px #0005;padding:10px 22px max(22px,env(safe-area-inset-bottom));outline:none}
+.my-handle{height:5px;flex:none;width:46px;border-radius:10px;background:#55545c;margin:2px auto 17px}
+.my-top,.my-sum{justify-content:space-between}
+.my-top h2{margin:0;font-size:21px;letter-spacing:-.7px}
+.my-top svg,.my-trigger svg{color:#ffa38e}
+.my-top button{display:grid;place-items:center;padding:8px;border-radius:50%}
+.my-sheet p{font-size:13px;margin:3px 0 16px}
+.my-body{overflow-y:auto;overscroll-behavior:contain;max-height:60dvh;border-top:1px solid #ffffff19}
+.my-empty{text-align:center;color:#bcb9c3;padding:38px 0;font-size:14px}
+.my-empty h3{color:white;font-size:19px;margin:12px 0 5px}
+.my-body article{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid #ffffff19}
+.my-face{width:64px;height:70px;flex:none;border-radius:14px;background:url(/team.webp) 0 0/300% 300%}
+.my-info{flex:1;color:#bebbc6;font-size:13px;line-height:1.65}
+.my-info b{font-size:16px;color:white}
+.my-status{margin-top:6px;flex-wrap:wrap}
+.my-status span{text-transform:capitalize;background:#ffffff0e;padding:3px 9px;border-radius:18px;font-size:12px}
+.my-info button{font-size:13px;padding:7px 10px;color:#ffab98}
+.my-status button{background:none;border:0}
+.my-confirm,.my-sheet [role=alert]{color:#ffab98;padding-top:8px}
+.my-sum{font-size:14px;padding:18px 0 0}
+.my-sum b{font-size:22px}
+.my-actions{padding-top:18px}
+.my-actions button{justify-content:center;flex:1;padding:14px 6px}
+.my-actions .cta{flex:1.5}
+@media(max-width:440px){.my-sheet{padding-inline:15px}.my-face{width:48px;height:54px}.my-body article{gap:9px}.my-trigger{gap:5px;padding:9px 7px}.my-trigger svg{display:none}header{flex-wrap:wrap}.my-top h2{font-size:19px}}

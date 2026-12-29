@@ -1,0 +1,1 @@
+ALTER TABLE `bookings` ADD `status` text DEFAULT 'confirmed' NOT NULL;

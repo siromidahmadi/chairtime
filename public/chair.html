@@ -1,13 +1,35 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ChairTime — Westside Barber Co.</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ChairTime — Book a haircut</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#09090c;color:#faf9f7;font:16px system-ui;color-scheme:dark}header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header,footer{max-width:1140px;margin:auto;padding:22px 5%;font-size:14px}header{border-bottom:1px solid #ffffff13}strong{font-size:22px;letter-spacing:-1px}strong:before{content:'✂';color:#ff7056;margin-right:9px}button,select{cursor:pointer;color:inherit;background:#ffffff09;border:1px solid #ffffff24;padding:11px 17px;border-radius:12px;font:600 14px system-ui}button:hover{background:#ffffff20}main{text-align:center;padding:clamp(35px,6vh,75px) 0 30px;overflow:hidden;background:radial-gradient(ellipse 48% 45% at 50% 56%,#72201280,transparent),radial-gradient(ellipse 38% 55% at 75% 55%,#41133855,transparent)}
 small{color:#ff947e;font:bold 11px monospace;letter-spacing:2px;text-transform:uppercase}h1{font-size:clamp(40px,6.2vw,82px);letter-spacing:-.063em;line-height:1;margin:16px 0}em{font-style:normal;background:linear-gradient(100deg,#ffb08a,#ff5849);background-clip:text;color:transparent}p,footer{color:#aaa8b1;line-height:1.5}p{margin:12px auto 24px}.deck{--w:min(350px,65vw,41vh);height:calc(var(--w)*1.14);position:relative;perspective:1150px;margin:32px auto 22px;touch-action:pan-y}.card{width:var(--w);height:100%;position:absolute;left:50%;top:0;transform:translateX(-50%);transition:.5s;overflow:hidden;border-radius:25px;padding:0;background:#171416;box-shadow:0 20px 45px #0008;border-color:#ffffff55;text-align:left}.left,.right{filter:brightness(.66);border-color:#ffffff33}.left{transform:translateX(-135%) rotateY(25deg) scale(.84)}.right{transform:translateX(35%) rotateY(-25deg) scale(.84)}.active{z-index:2}.photo{display:block;background-image:url(/team.webp);background-size:300% 300%;aspect-ratio:1}.card .photo{position:absolute;top:0;width:100%}.caption{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:end;padding:8%;background:linear-gradient(transparent 42%,#0c0b0bf2 87%);color:#c2bdbb;font-weight:400}.caption b{font-size:clamp(22px,3vw,31px);letter-spacing:-1px;color:white;margin-bottom:4px}.caption i{position:absolute;right:7%;bottom:9%;font:22px system-ui;color:white}.controls{display:flex;align-items:center;justify-content:center;gap:18px}.arrow{border-radius:50%;width:44px;height:44px;padding:0;font-size:21px}.cta,.cta:hover{background:linear-gradient(#ff7459,#e74432);box-shadow:inset 0 1px #ffffff66,0 5px 24px #ff493333;padding:14px 24px;color:white}.cta:hover{filter:brightness(1.12)}footer{font-size:12px}dialog{width:min(430px,96vw);background:#171619;border:1px solid #ffffff29;border-radius:24px;padding:22px;color:white}dialog::backdrop{background:#030307cf;backdrop-filter:blur(9px)}dialog .photo{border-radius:16px;margin:12px auto;width:min(100%,38vh)}dialog h2{margin:8px 0;letter-spacing:-1px}dialog .cta,select{width:100%;margin-top:16px}select{background:#252427}.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}.slots button{padding:10px 0}.chosen{border-color:coral;background:#fa604035}button:disabled{opacity:.32;cursor:default}#msg{color:#ffa48e} @media(max-width:560px){header button{font-size:12px;padding:10px}main p{font-size:14px}footer{flex-direction:column}.controls{gap:10px}.cta{padding:14px 17px}}
-</style>
-<header><strong>ChairTime</strong><button onclick="tickets()">My appointments</button></header>
-<main><small>Westside Barber Co. · Los Angeles</small><h1>Choose your <em>barber.</em></h1><p>Explore their work and book your next cut.</p><div class=deck id=deck></div>
+
+dialog:has(.split){width:min(850px,96vw);max-height:94dvh}
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:26px;margin-top:12px}
+.split .photo{width:100%;margin:0 0 12px}
+aside{border-left:1px solid #ffffff20;padding-left:24px}
+aside label,.hint{display:block;color:#c2bec6;font-size:13px;margin-top:14px}
+aside select{margin-top:6px}
+.call{display:flex;justify-content:center;align-items:center;gap:8px;color:#ffad99;text-decoration:none;margin-top:14px;font-weight:600;font-size:14px;padding:10px;border:1px solid #ffffff25;border-radius:12px}
+.call[aria-disabled]{color:#aaa8b1;font-weight:400}
+#msg{margin-top:10px}
+@media(max-width:710px){.split{display:flex;flex-direction:column;gap:12px}.split .photo{width:100px;margin:0}#work{display:flex;align-items:center;gap:12px}#work nav{flex:1;text-align:center;font-size:13px}#work button{padding:9px}aside{padding:0;border:0}dialog{padding:15px}aside label,.hint{margin-top:9px}.slots button{font-size:13px}}
+header strong{font-size:clamp(23px,4vw,34px);letter-spacing:-1.5px}.look{color:#ffac94;background:#ff745912;border-color:#ff947e55;padding:10px}#work nav{gap:5px}
+@media(max-width:480px){header{padding:16px 12px;gap:4px}header strong:before{margin-right:4px}#work .photo{width:76px}#work button{padding:8px 6px;font-size:12px}#work nav{min-width:0}}
+dialog:has(.split){width:min(1090px,97vw);padding:16px}
+.split{grid-template-columns:minmax(0,1fr) minmax(560px,1.8fr);gap:18px}
+aside{padding:0;border:0;min-width:0}
+#times{min-width:0}
+#work{margin-top:12px}
+@media(max-width:939px){.split{display:flex;flex-direction:column}#work{display:flex;align-items:center;gap:10px}#work .photo{width:80px;margin:0}#work nav{flex:1}aside h2{font-size:21px}aside label{margin-top:6px}dialog:has(.split){padding:10px}#work button{padding:8px}}
+#msg:not(:empty){position:sticky;bottom:0;background:#301f20;padding:10px;border-radius:10px}
+</style><link rel="stylesheet" href="/bookings.css">
+<header><strong>Chair<em>Time</em></strong><div id="myBookings"></div></header>
+<main><h1>Choose your <em>barber.</em></h1><p>Explore their work and choose from 50 cuts and services.</p><div class=deck id=deck></div>
 <div class=controls><button class=arrow aria-label="Previous barber" onclick="move(-1)">←</button><button class=cta id=profile onclick="showProfile()"></button><button class=arrow aria-label="Next barber" onclick="move(1)">→</button></div></main>
-<footer><span>Mon–Sat &nbsp; 10 AM – 6 PM PT</span><span>Demo shop · No real appointments</span></footer>
+<footer><span>Mon–Sat &nbsp; 10 AM – 6 PM PT</span><span>Demo shop · No real appointments</span> · <a style="color:#ffa088" href="/barber.html">Barber sign in</a></footer>
 <dialog id=box><nav><small id=titlebar></small><button aria-label="Close" onclick="box.close()">✕</button></nav><section id=panel></section><div id=msg role=status></div></dialog>
+<script src="/calendar.js"></script>
+<script src="/menu.js"></script>
 <script>
 const people=[['Alex Rivera','Classic cuts','Low fade','Slick back'],['Jordan Lee','Texture & styling','Textured crop','Modern mullet'],['Miles Brooks','Fades & lineups','Curly fade','Wave taper']]
 let current=0,slide=0,start,day,hour,service,taken=[],busy=false
@@ -18,33 +40,87 @@ move(0)
 function pick(i){if(i===current)showProfile();else move(i-current)}
 deck.ontouchstart=e=>start=e.touches[0].clientX
 deck.ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>40)move(dx<0?1:-1)}
-document.onkeydown=e=>{let d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){if(!box.open)move(d);else if(titlebar.textContent==='Portfolio')showProfile(d)}}
+document.onkeydown=e=>{if(document.querySelector('.my-sheet')||e.target.id==="times"||e.defaultPrevented)return;let d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d&&e.target.tagName!=='SELECT'){if(!box.open)move(d);else if(titlebar.textContent==='Portfolio')showProfile(d)}}
 function view(title,html){titlebar.textContent=title;panel.innerHTML=html;msg.textContent='';box.showModal()}
-function showProfile(d=0){slide=(slide+d+2)%2;let a=people[current];view('Portfolio','<h2>'+a[0]+'</h2>'+a[1]+photo(current+3+slide*3)+'<nav><button aria-label="Previous cut" onclick="showProfile(-1)">←</button>'+a[slide+2]+' · '+(slide+1)+'/2<button aria-label="Next cut" onclick="showProfile(1)">→</button></nav><button class=cta onclick="book()">Book appointment →</button>')}
-const services=['Cut','Cut + beard','Beard trim'], prices=[30,40,15],api='/api/book'
+const services=Object.keys(servicePrices), prices=Object.values(servicePrices),api='/api/book'
 const dates=()=>Array.from({length:14},(_,i)=>new Date(Date.parse(new Date().toLocaleDateString('sv-SE',{timeZone:'America/Los_Angeles'}))+(i+1)*86400000)).filter(d=>d.getUTCDay())
-const format=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})
+const format=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',timeZone:'UTC'})
 const time=h=>(h%12||12)+(h<12?' AM':' PM')
-const slot=h=>current+'-'+day+'-'+h
-async function book(){
- let days=dates();day=days[0].toISOString().slice(0,10);service=0
- view('Demo booking','<h2>'+people[current][0]+'</h2>Los Angeles · Pacific time<select aria-label="Service" onchange="service=+this.value;slots()">'+services.map((s,i)=>'<option value='+i+'>'+s+' — $'+prices[i]+'</option>').join('')+'</select><select aria-label="Date" onchange="day=this.value;hour=null;slots()">'+days.map(d=>'<option value='+d.toISOString().slice(0,10)+'>'+format(d)+'</option>').join('')+'</select><div id=times>Checking availability…</div>')
- hour=null;await refresh()
+
+
+const shopPhone='+18189006363'
+function showProfile(d=0){
+ if(d){slide=(slide+d+2)%2;renderWork();return}
+ service=0;slide=0
+ const call=shopPhone?'<a class=call href="tel:'+shopPhone+'">☎ Call shop · (818) 900-6363 (demo)</a>':'<span class=call aria-disabled=true>☎ Call shop · Number unavailable</span>'
+ view('Portfolio','<div class=split><aside><small>Quick booking</small><h2>'+people[current][0]+'</h2><label>Style or service · Sample prices<select id=styleChoice onchange="service=+this.value;updateCalendar()">'+Object.entries(serviceGroups).map(([group,items])=>'<optgroup label="'+group+'">'+Object.entries(items).map(([name,cost])=>'<option value='+services.indexOf(name)+'>'+name+' — $'+cost+'</option>').join('')+'</optgroup>').join('')+'</select></label><div id=work></div>'+call+'</aside><div id=times>Checking availability…</div></div>')
+ renderWork();refresh()
 }
-async function refresh(){try{let r=await fetch(api);if(!r.ok)throw Error();taken=await r.json();if(document.querySelector('#times'))slots()}catch{msg.textContent='Could not load availability. Please reopen booking.'}}
-function slots(){times.innerHTML='<div class=slots>'+Array.from({length:8},(_,i)=>i+10).map(h=>'<button '+(taken.includes(slot(h))?'disabled':'')+' class="'+(hour===h?'chosen':'')+'" onclick="hour='+h+';slots()">'+time(h)+'</button>').join('')+'</div><button class=cta '+(!hour||busy?'disabled':'')+' onclick="reserve()">Confirm demo booking · $'+prices[service]+'</button>'}
+function chooseLook(){
+ if(document.getElementById("styleChoice").disabled)return
+ service=services.indexOf(people[current][slide+2])
+ document.getElementById('styleChoice').value=service
+ updateCalendar()
+}
+function renderWork(){
+ const look=people[current][slide+2]
+ document.getElementById('work').innerHTML=photo(current+3+slide*3)+'<nav><button aria-label="Previous cut" onclick="showProfile(-1)">←</button><button class=look onclick="chooseLook()">Choose '+look+' · $'+servicePrices[look]+'</button><button aria-label="Next cut" onclick="showProfile(1)">→</button></nav>'
+}
+let revision=0,calendar,options
+const hours=Array.from({length:8},(_,i)=>i+10)
 const saved=()=>JSON.parse(localStorage.getItem('chairTickets')||'[]')
-async function reserve(){
- if(busy||!hour)return
- busy=true;slots()
- let item={slot:slot(hour),service:services[service]}
- try{let r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(item)})
- if(r.status===409){hour=null;msg.textContent='Someone just took this time. Pick another.';await refresh();return}
+function cleanup(){
+ revision++;calendar?.destroy();calendar=null;options=null
+}
+box.addEventListener('close',cleanup)
+function updateCalendar(){
+ if(!calendar)return
+ calendar.update({...options,service:services[service]+' · $'+prices[service]})
+}
+function lockService(locked){
+ document.querySelectorAll('#styleChoice,.look').forEach(el=>el.disabled=locked)
+}
+async function refresh(){
+ cleanup()
+ const n=revision,host=document.getElementById('times'),barber=current
+ try{
+ const r=await fetch(api,{cache:'no-store'})
  if(!r.ok)throw Error()
- item.id=(await r.json()).id;localStorage.chairTickets=JSON.stringify([...saved(),item]);tickets(true)
- }catch{msg.textContent='Could not verify booking. Check your appointments.'}finally{busy=false;if(document.querySelector('#times'))slots()}}
-function tickets(done=false){
- view('My appointments','<h2>'+(done?'Demo booking confirmed':'Saved on this device')+'</h2><p>No real appointment or payment. Keep this browser to manage your reservations.</p>')
- saved().forEach((t,i)=>{let row=document.createElement('p');row.textContent=people[+t.slot[0]][0]+' · '+t.service+' · '+format(new Date(t.slot.slice(2,12)))+' at '+time(+t.slot.slice(-2))+' PT · '+t.id.slice(0,8)+' ';let b=document.createElement('button');b.textContent='Cancel';b.onclick=async()=>{if(!confirm('Cancel this reservation?'))return;try{let r=await fetch(api,{method:'DELETE',headers:{'x-ticket':t.id}});if(!r.ok)throw Error();localStorage.chairTickets=JSON.stringify(saved().filter(x=>x.id!==t.id));tickets()}catch{msg.textContent='Cancellation failed. Try again.'}};row.append(b);panel.append(row)})
- if(!saved().length)panel.insertAdjacentHTML('beforeend','No appointments yet.')}
+ const taken=await r.json()
+ if(n!==revision||!host.isConnected)return
+ const days=dates().map(d=>d.toISOString().slice(0,10))
+ const booked=Object.fromEntries(days.map(d=>[d,hours.filter(h=>taken.includes(barber+'-'+d+'-'+h)).map(time)]))
+ const first=days.find(d=>booked[d].length<hours.length)
+ if(!first){host.textContent='Fully booked for the next two weeks. Try another barber.';return}
+ options={title:'Choose a date and time',description:'Next 14 days · Pacific time',duration:60,slots:hours.map(time),booked,
+ today:new Date().toLocaleDateString('sv-SE',{timeZone:'America/Los_Angeles'}),
+ defaultDate:first,minDate:days[0],maxDate:days.at(-1),availableWeekdays:[1,2,3,4,5,6],
+ timezoneNote:'Los Angeles · Pacific time',onRestart:()=>{lockService(false);refresh()},onDateChange:()=>msg.textContent='',onTimeChange:()=>msg.textContent='',
+ onConfirm:async(date,label)=>{
+ const h=hours.find(x=>time(x)===label)
+ if(!h||!days.includes(date)||n!==revision)return false
+ const item={slot:barber+'-'+date+'-'+h,service:services[service]}
+ lockService(true);msg.textContent=''
+ try{
+ const response=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(item)})
+ if(response.status===409){
+ if(n===revision){msg.textContent='Someone just booked this time. Choose another.';lockService(false);refresh()}
+ return false
+ }
+ if(!response.ok)throw Error()
+ item.id=(await response.json()).id
+ localStorage.chairTickets=JSON.stringify([...saved(),item]);window.dispatchEvent(new Event('booked'))
+ if(n!==revision)return false
+ booked[date].push(label)
+ return true
+ }catch{
+ if(n===revision){lockService(false);msg.textContent='Could not verify this booking. Check My appointments before trying again.'}
+ return false
+ }
+ }}
+ calendar=ChairCalendar.mount(host)
+ updateCalendar()
+ }catch{if(n===revision)host.innerHTML='<button onclick="refresh()">Retry loading availability</button>'}
+}
+ChairCalendar.bookings(document.getElementById('myBookings'),{names:people.map(p=>p[0]),prices:servicePrices,read:saved,book:()=>showProfile()})
 </script></html>
