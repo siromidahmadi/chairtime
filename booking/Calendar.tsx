@@ -463,7 +463,7 @@ export function BookingCalendar({
                 Demo booking confirmed
               </h4>
               <p className="text-sm text-muted-foreground">
-                View or cancel under My appointments on this browser.
+                Open My appointments on this browser to add a calendar reminder, view your callback code if you provided a phone number, or cancel.
               </p>
             </div>
             <dl className="grid w-full max-w-sm gap-2 rounded-lg border bg-background p-3 text-left text-sm">
@@ -762,7 +762,7 @@ export function BookingCalendar({
             disabled={!selectedDate || !selectedTime}
             className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-40"
           >
-            {saving ? "Saving…" : "Confirm demo booking"}
+            {saving ? "Saving…" : "Confirm · Pay in person"}
             <Check className="size-4" aria-hidden="true" />
           </button>
         </div>

@@ -9,7 +9,7 @@ import { connectorPreview } from "./scripts/vite/connector-preview-plugin.mjs";
 const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
   "00000000-0000-4000-8000-000000000000";
 
-const databaseId = process.env.CHAIRTIME_D1_ID?.trim();
+const databaseId = process.env.CHAIRTIME_D1_ID?.trim() || "248a5fec-443f-48b9-9b22-a88846f7ee72";
 if (databaseId && (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(databaseId) || databaseId === SITE_CREATOR_PLACEHOLDER_DATABASE_ID)) {
   throw new Error("CHAIRTIME_D1_ID must be a real Cloudflare database UUID");
 }
@@ -20,6 +20,8 @@ const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
 const managedLinux = readExecutionProfile() === "managed-linux";
 
 const localBindingConfig = {
+  name: "chairtime",
+  workers_dev: true,
   main: "./worker/index.ts",
   compatibility_flags: ["nodejs_compat"],
   d1_databases: d1
@@ -27,7 +29,7 @@ const localBindingConfig = {
         {
           binding: d1,
           database_name: databaseId ? "chairtime-db" : "site-creator-d1",
-          migrations_dir: "drizzle",
+          migrations_dir: "../../drizzle",
           database_id: databaseId || SITE_CREATOR_PLACEHOLDER_DATABASE_ID,
         },
       ]

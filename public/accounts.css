@@ -1,0 +1,17 @@
+.account-panel{box-sizing:border-box;width:min(520px,95vw);max-height:92dvh;overflow:auto;border:1px solid #ffffff30;border-radius:22px;padding:21px;background:#18181e;color:#faf9fb;font:15px system-ui;color-scheme:dark}
+.account-panel::backdrop{background:#050407cf;backdrop-filter:blur(8px)}
+.topline,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:7px}.topline{justify-content:space-between;margin-bottom:12px}
+.account-panel h2{font-size:24px;margin:0;letter-spacing:-1px}
+.account-panel p{font-size:14px;line-height:1.6;margin:10px 0;color:#c2bfca}
+.account-panel label,#prefs label{display:block;font-size:14px;color:#ccc8d1;margin:13px 0}
+.account-panel input:not([type=checkbox]),.account-panel select,#prefs input,.account-panel textarea,#prefs textarea{display:block;box-sizing:border-box;padding:11px;border:1px solid #ffffff25;background:#28272e;border-radius:11px;color:white;margin:6px 0;width:100%;font:16px system-ui}
+.account-panel button,.tools button{padding:10px;font-size:14px;margin:3px 2px}
+.account-panel summary,#prefs summary,.ratings summary{padding:13px 0;cursor:pointer;color:#ffac97}
+.account-panel .feedback,.account-panel a{color:#ffae91}
+.account-panel .primary,.tools .primary{background:#ff927a;color:#24130d;font-weight:650}
+.account-panel code{user-select:all;display:block;padding:12px;background:#09090b;overflow-wrap:anywhere}
+.account-panel img,.reference{width:94px;height:94px;object-fit:cover;border-radius:12px;vertical-align:middle}
+.account-panel .photoRow{padding:12px 0;border-bottom:1px solid #ffffff20;display:flex;align-items:center;gap:10px}
+#memberNav{display:flex;gap:5px;font-size:14px;align-items:center}#memberNav button{border:0;background:none;padding:10px 7px}
+.ratings p{overflow-wrap:anywhere;margin:8px 0;font-size:14px}.tools{margin:8px 0}
+@media(max-width:680px){#memberNav{order:4;width:100%;justify-content:center}header:has(#memberNav){flex-wrap:wrap;gap:4px}#memberNav button{font-size:13px;padding:5px 10px}}

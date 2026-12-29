@@ -1,9 +1,10 @@
+import {reminder} from './reminder'
 import React,{useEffect,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Drawer} from 'vaul'
 import {CalendarDays, X, CalendarPlus} from 'lucide-react'
 
-type Ticket={slot:string,id:string,service:string}
+type Ticket={amount?:number,rating?:number,callback?:string,slot:string,id:string,service:string}
 type Props={names:string[],prices:Record<string,number>,read:()=>Ticket[],book:()=>void}
 const date=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
 const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'America/Los_Angeles'})
@@ -34,21 +35,23 @@ function Bookings({read,names,prices,book}:Props){
   setItems(tickets)
   Promise.all(tickets.map(async t=>{
    try{
-    const r=await fetch('/api/book',{headers:{'x-ticket':t.id},cache:'no-store'})
+    const r=await fetch('/api/book',{headers:{'x-ticket':t.id,'x-details':'1'},cache:'no-store'})
     if(!r.ok)throw Error()
-    return [t.id,await r.json()]
+    const data=await r.json() as Partial<Ticket> & {status:string}
+    if(data.slot)Object.assign(t,data)
+    return [t.id,data.status]
    }catch{return [t.id,'unverified']}
-  })).then(result=>{if(active)setStates(Object.fromEntries(result))})
+  })).then(result=>{if(active){setItems([...tickets]);setStates(Object.fromEntries(result))}})
   return ()=>{active=false}
  },[open,version,read])
  const confirmed=items.filter(t=>upcoming(t)&&states[t.id]==='confirmed')
- const total=confirmed.reduce((sum,t)=>sum+prices[t.service],0)
+ const total=confirmed.reduce((sum,t)=>sum+(t.amount??prices[t.service]),0)
  async function cancel(t:Ticket){
   setBusy(true);setError('')
   try{
    const r=await fetch('/api/book',{method:'DELETE',headers:{'x-ticket':t.id}})
    if(!r.ok||!await r.json())throw Error()
-   localStorage.chairTickets=JSON.stringify(read().filter(x=>x.id!==t.id))
+   window.dispatchEvent(new CustomEvent('forgetTicket',{detail:t.id}))
    setAsk('')
   }catch{setError('Could not cancel. Check the booking status and try again.')}
   finally{setBusy(false);reload(v=>v+1)}
@@ -60,19 +63,25 @@ function Bookings({read,names,prices,book}:Props){
    <Drawer.Content className="my-sheet">
     <div className="my-handle"/>
     <div className="my-top"><Drawer.Title><CalendarDays size={22}/>My appointments ({items.length})</Drawer.Title><Drawer.Close aria-label="Close bookings"><X size={18}/></Drawer.Close></div>
-    <Drawer.Description>Saved on this browser · Los Angeles time</Drawer.Description>
+    <Drawer.Description>Current and past visits · Los Angeles time</Drawer.Description>
     <div className="my-body">
      {!items.length&&<div className="my-empty"><CalendarDays size={46}/><h3>No bookings yet</h3>Choose a barber to book your first visit.</div>}
      {items.map(t=>{
       const i=Number(t.slot[0]),h=Number(t.slot.slice(-2)),status=states[t.id]
+      const invoke=(action:string)=>{show(false);setTimeout(()=>window.dispatchEvent(new CustomEvent('visitAction',{detail:{t,action}})),400)}
       return <article key={t.id}>
-       <div className="my-face" style={{backgroundPosition:i*50+'% 0%'}}/>
+       <div className="my-face" style={i===0?{background:'center/cover url(/dr-ray.jpeg)'}:{backgroundPosition:i*50+'% 0%'}}/>
        <div className="my-info"><b>{t.service}</b><div>{names[i]} · #{t.id.slice(0,8)}</div>
         <div>{date.format(new Date(t.slot.slice(2,12)+'T12:00Z'))} · {h%12||12} {h>=12?'PM':'AM'}</div>
         <div className="my-status"><span>{status||'Checking…'}</span>
         {status==='confirmed'&&ask!==t.id&&<button onClick={()=>setAsk(t.id)}>Cancel</button>}</div>
+        {status==='confirmed'&&<button onClick={()=>invoke('move')}>Reschedule</button>}
+        {['completed','cancelled','no-show'].includes(status)&&<button onClick={()=>invoke('again')}>Book again</button>}
+        {status==='completed'&&<button onClick={()=>invoke('review')}>{t.rating?'Edit review':'Rate visit'}</button>}
+        {status==='confirmed'&&t.callback&&<div>Shop callback code <b>{t.callback}</b><br/>Share only with the shop during verification.</div>}
+        {status==='confirmed'&&upcoming(t)&&<div><a download="ChairTime.ics" style={{color:'#ffa28a'}} href={'data:text/calendar;charset=utf-8,'+encodeURIComponent(reminder(t.slot,t.service,names[i],t.id.slice(0,8)))}>Add to calendar · 2h alert</a><div>Remove the event manually if you cancel.</div></div>}
         {status==='confirmed'&&ask===t.id&&<div className="my-confirm">Cancel this appointment?<div><button disabled={busy} onClick={()=>setAsk('')}>Keep</button> <button disabled={busy} onClick={()=>cancel(t)}>Yes, cancel</button></div></div>}
-       </div><b>${prices[t.service]}</b>
+       </div><b>${t.amount??prices[t.service]}</b>
       </article>
      })}
     </div>

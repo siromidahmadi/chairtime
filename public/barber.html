@@ -1,91 +1,38 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ChairTime · Barber</title>
+<!doctype html><html lang=en><meta charset=utf-8><link rel="manifest" href="/barber.webmanifest"><meta name=viewport content="width=device-width,initial-scale=1"><title>ChairTime · Barber</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;padding:24px;max-width:920px;background:radial-gradient(ellipse at top right,#351d1c,transparent 55%) fixed,#0c0c10;color:#faf8f6;font:16px system-ui}header,nav,article,.line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header,nav{justify-content:space-between}header{border-bottom:1px solid #ffffff20;padding-bottom:20px}strong{font-size:23px;letter-spacing:-1px}a,small{color:#ffa08a}small{font:bold 12px monospace;letter-spacing:1.6px}button,input{font:inherit;background:#212126;border:1px solid #ffffff25;border-radius:14px;color:white;padding:12px;cursor:pointer}button:hover{border-color:salmon}.hot{background:#ff906f;color:#180e09;font-weight:650}form{max-width:410px;margin:9vh auto}form input,form button{width:100%;margin-top:14px}h1{font-size:clamp(31px,5vw,48px);letter-spacing:-.055em;margin:8px 0}p,footer{color:#bbb8be;line-height:1.6}.line{margin:38px 0}#portrait{width:76px;height:76px;border-radius:50%;background:url(/team.webp) 0 0/300% 300%}section{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:30px}section div,article{background:#19191ee6;border:1px solid #ffffff15;padding:18px;border-radius:20px}section div{color:#bbb8be;font-size:14px;padding:14px 9px}b{display:block;font-size:27px;color:white;margin-top:6px}article{margin:12px 0}article div:not(.price){flex:1;min-width:124px}article span{display:block;color:#aaa;margin-top:4px;font-size:14px}time{color:#ffa088;font-weight:bold}footer{font-size:13px;margin-top:32px}#notice{color:#ffae99}form img{width:100%;aspect-ratio:3;object-fit:cover;object-position:top;border-radius:20px;margin-bottom:28px}input{color-scheme:dark}
 select{width:100%;padding:13px;background:#212126;border:1px solid #ffffff25;border-radius:14px;color:white;font:inherit;margin:9px 0 16px}label,summary{color:#ddd;font-size:14px}summary{cursor:pointer;margin-top:25px}form{margin:4vh auto}form input{margin-top:8px}#notice{font-size:14px}
 nav{justify-content:flex-start;gap:8px}#picker{margin-left:auto}section{margin:16px 0 24px}section div:first-child{background:#35211f;border-color:#ff906f60}section div:first-child b{color:#ffae99}article time{min-width:200px}article time span{color:#eee}article .price{font-size:20px;font-weight:650}section b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 @media(max-width:650px){body{padding:16px}nav button{padding:11px 8px;flex:1;font-size:14px}#picker{width:100%;min-width:0}article time{width:100%}article time span{display:inline;margin-left:10px}article{gap:10px;padding:14px}article div{flex-basis:65%}article button{flex:1}section b{font-size:21px}section div{font-size:13px}}
+
+#team{display:flex;gap:10px;overflow:auto;padding:6px 0 16px}
+#team button{flex:1;min-width:152px;text-align:left;line-height:1.5}
+#team button[aria-pressed=true]{border-color:coral;background:#35211f}
+#team i{display:block;width:44px;height:44px;border-radius:50%;background:url(/team.webp) 0 0/300% 300%;margin-bottom:8px}
+#team span{display:block;font-size:13px;color:#c2bfc4}
+#blocks{padding:14px 0;border-top:1px solid #ffffff25}
+#blocks button{margin:4px;font-size:14px;padding:10px}
+#blocks button.held{color:#ffae99;border-color:#ff8061}
+button:disabled{opacity:.5;cursor:default}
+article .price{flex:0;min-width:60px}
+article .meta{flex:1;min-width:155px;overflow-wrap:anywhere}
+article .meta strong{font-size:18px;letter-spacing:0}
+article .meta span{line-height:1.5}
+#flash{background:#372321;color:#ffc5b1;border:1px solid #fc997b;padding:14px;border-radius:12px;margin-bottom:16px}
+nav{margin-top:12px}#stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+#stats div{padding-left:12px}#stats div:first-child b{color:#99e7bf}
+@media(max-width:560px){#stats div{font-size:12px;padding:12px 6px}#stats b{font-size:19px}nav{gap:4px}nav button{font-size:14px}article .meta{flex-basis:65%}#team button{min-width:135px}}
 </style>
 <header><strong>ChairTime</strong><a href="/chair.html">Customer view</a><button hidden id=logout>Sign out</button></header>
-<form id=login><img src=/team.webp alt="ChairTime team"><small>BARBER PORTAL</small><h1>Your schedule</h1><p>Select your name and enter your phone number as your private code.</p>
-<label>Barber<select id=who required><option value="">Choose your name</option><option value="0">Alex Rivera</option><option value="1">Jordan Lee</option><option value="2">Miles Brooks</option></select></label>
-<label>Private code<input id=phone type=password inputmode=tel autocomplete=current-password required placeholder="Phone number"></label>
-<button class=hot>Sign in →</button></form>
+<form id=login><div aria-hidden=true style="margin-bottom:24px;display:flex;gap:4px"><div style="flex:1;aspect-ratio:1;border-radius:14px;background:center/cover url(/dr-ray.jpeg)"></div><div style="flex:1;aspect-ratio:1;border-radius:14px;background:50% 0/300% 300% url(/team.webp)"></div><div style="flex:1;aspect-ratio:1;border-radius:14px;background:100% 0/300% 300% url(/team.webp)"></div></div><small>BARBER PORTAL</small><h1>Your schedule</h1><p>Enter your private code for full access. Demo phone codes only show the schedule and manage time blocks.</p>
+<label>Barber<select id=who required><option value="">Choose your name</option><option value="0">Dr. Ray</option><option value="1">Jordan Lee</option><option value="2">Miles Brooks</option></select></label>
+<label>Private code<input id=phone type=password inputmode=text autocomplete=current-password required placeholder="Private code"></label>
+<button class=hot>Sign in →</button><p><a href="/owner">Shop owner sign in</a></p></form>
 <p role=status id=notice></p>
-<main hidden id=board><div class=line><div id=portrait></div><div><small>BARBER DASHBOARD</small><h1 id=person></h1></div></div>
-
+<main hidden id=board><div class=line><div id=portrait></div><div><small id=role>BARBER DASHBOARD</small><h1 id=person></h1></div></div>
+<button id=push>Enable push alerts</button><p id=pushInfo role=status>Opt in on a personal device for new booking alerts.</p><button id=flash role=status hidden></button>
 <nav><button id=upcoming>Upcoming</button><button id=todayBtn>Today</button><button id=historyBtn>History</button><input type=date id=picker aria-label="Choose date"></nav>
-<h2 id=heading></h2><section id=stats></section><div id=list></div></main>
-<footer>Los Angeles · Pacific time · Demo bookings only. Service totals exclude tips and do not reflect payments.</footer>
-<script src="/menu.js"></script>
-<script>
-const $=id=>document.getElementById(id),today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'America/Los_Angeles'})
-let key='',rows=[],seq=0
-let historyMode=false
-const price=r=>servicePrices[r.service]
-const money=value=>'$'+value.toLocaleString('en-US')
-const fullDate=day=>new Date(day+'T12:00Z').toLocaleDateString('en-US',{dateStyle:'full',timeZone:'UTC'})
-const total=items=>money(items.reduce((sum,r)=>sum+price(r),0))
-function draw(){
- const day=$('picker').value
- const now=today()
- const completed=rows.filter(r=>r.status==='completed')
- const data=historyMode?completed.slice().sort((a,b)=>b.slot.localeCompare(a.slot)):
- rows.filter(r=>day?r.slot.slice(2,12)===day:r.slot.slice(2,12)>=now&&r.status==='confirmed')
- for(const [id,active] of [['upcoming',!day&&!historyMode],['todayBtn',day===now],['historyBtn',historyMode]]){
-  $(id).className=active?'hot':''
-  $(id).setAttribute('aria-pressed',String(active))
- }
- $('heading').textContent=historyMode?'Completed appointments':day?fullDate(day):'Upcoming appointments'
- const stats=historyMode?
- [['All-time total',total(completed)],['This month',total(completed.filter(r=>r.slot.slice(2,9)===now.slice(0,7)))],['Completed',completed.length]]:
- day?[['Completed total',total(data.filter(r=>r.status==='completed'))],['Bookings',data.length],['Open slots',new Date(day).getUTCDay()?8-data.length:0]]:
- [['Completed · all time',total(completed)],['Upcoming value',total(data)],['Upcoming visits',data.length]]
- $('stats').innerHTML=stats.map(([label,value])=>'<div>'+label+'<b>'+value+'</b></div>').join('')
- $('list').replaceChildren()
- if(!data.length)$('list').textContent=historyMode?'No completed visits yet. Select Complete on a booking to add it here.':'No bookings here. New appointments appear automatically.'
- for(const r of data){
- const el=document.createElement('article'),h=+r.slot.slice(-2)
- el.innerHTML='<time></time><div><strong></strong><span></span></div>'
- el.children[0].dateTime=r.slot.slice(2,12)
- el.children[0].innerHTML=fullDate(r.slot.slice(2,12))+'<span>'+(h%12||12)+(h>=12?' PM':' AM')+'</span>'
- el.insertAdjacentHTML('beforeend','<div class=price>'+money(price(r))+'</div>')
- el.querySelector('strong').textContent=r.service
- el.querySelector('span').textContent='#'+r.id.slice(0,8)+' · '+r.status
- if(r.status==='confirmed')for(const action of ['cancel','complete']){
- let btn=document.createElement('button')
- btn.textContent=action==='cancel'?'Cancel':'Complete'
- if(action==='complete')btn.className='hot'
- btn.onclick=()=>{if(confirm(btn.textContent+' booking #'+r.id.slice(0,8)+'?'))sync({...r,action})}
- el.append(btn)}
- $('list').append(el)}
-}
-async function sync(change){
- const n=++seq,headers={'x-barber':key,'Content-Type':'application/json'}
- try{
- if(change){const update=await fetch('/api/barber',{method:'PATCH',headers,body:JSON.stringify(change)});if(!update.ok)throw Error()}
- const res=await fetch('/api/barber',{headers})
- if(res.status===401){$('notice').textContent='Check your name and private code.';return}
- if(!res.ok)throw Error()
- const data=await res.json()
- if(n!==seq)return
- $('notice').textContent=''; $('phone').value=''
- $('login').hidden=true;$('board').hidden=$('logout').hidden=false
- $('portrait').style.backgroundPosition=data.index*50+'% 0%'
- $('person').textContent=['Alex Rivera','Jordan Lee','Miles Brooks'][data.index]
- rows=data.rows;draw()
- }catch{$('notice').textContent='Could not sync. Refresh and check your appointments.'}
-}
-$('login').onsubmit=e=>{
- e.preventDefault()
- const digits=$('phone').value.trim().replace(/[ ()+.\-]/g,'').replace(/^1(?=\d{10}$)/,'')
- if(!/^\d{10}$/.test(digits)){$('notice').textContent='Enter a 10-digit phone number.';return}
- key=$('who').value+':'+digits
- sync()
-}
-$('logout').onclick=()=>location.reload()
-$('historyBtn').onclick=()=>{historyMode=true;$('picker').value='';draw()}
-$('picker').onchange=()=>{historyMode=false;draw()}
-$('todayBtn').onclick=()=>{historyMode=false;$('picker').value=today();draw()}
-$('upcoming').onclick=()=>{historyMode=false;$('picker').value='';draw()}
-setInterval(()=>{if(!$('board').hidden&&!document.hidden)sync()},15000)
-</script></html>
+<h2 id=heading></h2><div id=team></div><section id=stats></section>
+<div id=blocks hidden></div><div id=list></div></main>
+<footer>Los Angeles · Pacific time · All payments are handled in person. Totals use appointment dates and exclude tips. Demo shop.</footer>
+<script src=/menu.js></script><script src=/notify.js></script><link rel=stylesheet href=/accounts.css><script src=/shared.js></script><script src=/staff.js></script><script src=/barber-tools.js></script></html>

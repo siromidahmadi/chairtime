@@ -22,25 +22,45 @@ aside{padding:0;border:0;min-width:0}
 #work{margin-top:12px}
 @media(max-width:939px){.split{display:flex;flex-direction:column}#work{display:flex;align-items:center;gap:10px}#work .photo{width:80px;margin:0}#work nav{flex:1}aside h2{font-size:21px}aside label{margin-top:6px}dialog:has(.split){padding:10px}#work button{padding:8px}}
 #msg:not(:empty){position:sticky;bottom:0;background:#301f20;padding:10px;border-radius:10px}
+
+.split #work{display:block;text-align:left}
+#work .preview{position:relative;max-width:350px;margin:auto;touch-action:pan-y}
+#work .preview .photo{width:100%;margin:0;border-radius:17px}
+.preview .caption{border-radius:17px;padding:16px;background:linear-gradient(transparent 58%,#060607eb)}
+.preview .caption b{font-size:23px}
+.preview .counter{position:absolute;top:12px;right:12px;padding:5px 10px;font-size:12px;background:#0c0b0bd9;border-radius:20px}
+#work nav{margin:10px 0}
+#work .look{flex:1}
+#work .strip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#824d43 transparent;padding-bottom:5px}
+#work .thumb{flex:0 0 82px;background:none;border:0;border-radius:8px;padding:2px;font-size:11px;font-weight:500;align-self:start}
+#work .thumb .photo{width:100%;border-radius:10px;margin:0 0 4px}
+#work .thumb[aria-pressed=true]{color:#ffab92}
+.thumb[aria-pressed=true] .photo{outline:2px solid coral}
+#work .note{font-size:12px;color:#c4bec2;margin:10px 0}
+@media(max-width:939px){#work .preview{max-width:245px}#work .thumb{flex-basis:73px}#work .preview .caption b{font-size:19px}}
+#contact{margin:12px 0;color:#ffc2b1;font-size:14px}
+#contact summary{cursor:pointer}
+#contact p,#smsStatus{font-size:12px;line-height:1.5;margin:10px 0}
+#contact input:not([type=checkbox]){width:100%;padding:10px;border:1px solid #fff3;background:#252427;border-radius:10px;font-size:16px;margin:5px 0}
 </style><link rel="stylesheet" href="/bookings.css">
-<header><strong>Chair<em>Time</em></strong><div id="myBookings"></div></header>
+<link rel=stylesheet href=/accounts.css><header><strong>Chair<em>Time</em></strong><nav id=memberNav><button onclick="favoritePanel()">♡ Favorites</button><button id=memberButton onclick="profileDialog()">My profile</button></nav><div id="myBookings"></div></header>
 <main><h1>Choose your <em>barber.</em></h1><p>Explore their work and choose from 50 cuts and services.</p><div class=deck id=deck></div>
 <div class=controls><button class=arrow aria-label="Previous barber" onclick="move(-1)">←</button><button class=cta id=profile onclick="showProfile()"></button><button class=arrow aria-label="Next barber" onclick="move(1)">→</button></div></main>
-<footer><span>Mon–Sat &nbsp; 10 AM – 6 PM PT</span><span>Demo shop · No real appointments</span> · <a style="color:#ffa088" href="/barber.html">Barber sign in</a></footer>
+<footer><span>Mon–Sat &nbsp; 10 AM – 6 PM PT</span><span>Demo shop · No real appointments</span> · <a style="color:#ffa088" href="/barber.html">Barber sign in</a><a style="color:#ffa088" href="/owner">Shop owner</a></footer>
 <dialog id=box><nav><small id=titlebar></small><button aria-label="Close" onclick="box.close()">✕</button></nav><section id=panel></section><div id=msg role=status></div></dialog>
-<script src="/calendar.js"></script>
-<script src="/menu.js"></script>
+<script src="/shared.js"></script><script src="/calendar.js"></script>
+<script src="/contact.js"></script><script src="/menu.js"></script>
 <script>
-const people=[['Alex Rivera','Classic cuts','Low fade','Slick back'],['Jordan Lee','Texture & styling','Textured crop','Modern mullet'],['Miles Brooks','Fades & lineups','Curly fade','Wave taper']]
+const people=[['Dr. Ray','Classic cuts','Low fade','Slick back'],['Jordan Lee','Texture & styling','Textured crop','Modern mullet'],['Miles Brooks','Fades & lineups','Curly fade','Wave taper']]
 let current=0,slide=0,start,day,hour,service,taken=[],busy=false
-const photo=i=>'<span class="photo" style="background-position:'+i%3*50+'% '+Math.floor(i/3)*50+'%"></span>'
+const photo=i=>i===0?'<span class="photo" style="background:center/cover url(/dr-ray.jpeg)"></span>':'<span class="photo" style="background-position:'+i%3*50+'% '+Math.floor(i/3)*50+'%"></span>'
 people.forEach(([name,skill],i)=>deck.insertAdjacentHTML('beforeend','<button onclick="pick('+i+')">'+photo(i)+'<span class=caption><b>'+name+'</b>'+skill+'<i>↗</i></span></button>'))
-function move(n){current=(current+n+3)%3;[...deck.children].forEach((el,i)=>el.className='card '+['active','right','left'][(i-current+3)%3]);profile.textContent='View '+people[current][0].split(' ')[0]+'’s profile ↗';slide=0}
+function move(n){current=(current+n+3)%3;[...deck.children].forEach((el,i)=>el.className='card '+['active','right','left'][(i-current+3)%3]);profile.textContent='View '+(current===0?people[current][0]:people[current][0].split(' ')[0])+'’s profile ↗';slide=0}
 move(0)
 function pick(i){if(i===current)showProfile();else move(i-current)}
 deck.ontouchstart=e=>start=e.touches[0].clientX
 deck.ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>40)move(dx<0?1:-1)}
-document.onkeydown=e=>{if(document.querySelector('.my-sheet')||e.target.id==="times"||e.defaultPrevented)return;let d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d&&e.target.tagName!=='SELECT'){if(!box.open)move(d);else if(titlebar.textContent==='Portfolio')showProfile(d)}}
+document.onkeydown=e=>{if(document.querySelector('.my-sheet')||e.target.id==="times"||e.defaultPrevented)return;let d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d&&e.target.tagName!=='SELECT'){if(document.querySelector('.account-panel[open]'))return;if(!box.open)move(d);else if(titlebar.textContent==='Portfolio')showProfile(d)}}
 function view(title,html){titlebar.textContent=title;panel.innerHTML=html;msg.textContent='';box.showModal()}
 const services=Object.keys(servicePrices), prices=Object.values(servicePrices),api='/api/book'
 const dates=()=>Array.from({length:14},(_,i)=>new Date(Date.parse(new Date().toLocaleDateString('sv-SE',{timeZone:'America/Los_Angeles'}))+(i+1)*86400000)).filter(d=>d.getUTCDay())
@@ -49,36 +69,66 @@ const time=h=>(h%12||12)+(h<12?' AM':' PM')
 
 
 const shopPhone='+18189006363'
+const featured=['Buzz cut','Pompadour','French crop','Side part','Burst fade','Curtains','Flat top','Undercut','Bro flow','Crew cut','Temple fade','Quiff','Skin fade','Wolf cut','Drop fade']
+function looks(){return [...team[current].gallery.map(g=>g.style),...people[current].slice(2),...featured]}
+function previewPhoto(i){
+ const photos=team[current].gallery
+ if(i<photos.length)return '<span class="photo" style="background:center/cover url('+photos[i].image+')"></span>'
+ i-=photos.length
+ if(i<2)return photo(current+3+i*3)
+ const n=i-2,k=n%9
+ return '<span class="photo" style="background-image:url(/styles'+(n<9?1:2)+'.webp);background-size:300% '+(n<9?300:200)+'%;background-position:'+k%3*50+'% '+Math.floor(k/3)*(n<9?50:100)+'%"></span>'
+}
 function showProfile(d=0){
- if(d){slide=(slide+d+2)%2;renderWork();return}
- service=0;slide=0
- const call=shopPhone?'<a class=call href="tel:'+shopPhone+'">☎ Call shop · (818) 900-6363 (demo)</a>':'<span class=call aria-disabled=true>☎ Call shop · Number unavailable</span>'
- view('Portfolio','<div class=split><aside><small>Quick booking</small><h2>'+people[current][0]+'</h2><label>Style or service · Sample prices<select id=styleChoice onchange="service=+this.value;updateCalendar()">'+Object.entries(serviceGroups).map(([group,items])=>'<optgroup label="'+group+'">'+Object.entries(items).map(([name,cost])=>'<option value='+services.indexOf(name)+'>'+name+' — $'+cost+'</option>').join('')+'</optgroup>').join('')+'</select></label><div id=work></div>'+call+'</aside><div id=times>Checking availability…</div></div>')
- renderWork();refresh()
+ if(!team[current])return
+ if(d){slide=(slide+d+looks().length)%looks().length;renderWork();return}
+ prices.splice(0,prices.length,...services.map(s=>team[current].prices[s]))
+ service=0;slide=0;
+ const call=current===0?'<a class=call href="tel:+18059904322">☎ Call Dr. Ray · (805) 990-4322</a>':shopPhone?'<a class=call href="tel:'+shopPhone+'">☎ Call shop · (818) 900-6363 (demo)</a>':'<span class=call aria-disabled=true>☎ Call shop · Number unavailable</span>'
+ view('Portfolio','<div class=split><aside><small>Quick booking</small><h2>'+people[current][0]+'</h2>'+(current===0?'<img src="'+team[current].avatar+'" alt="Dr. Ray" style="width:72px;height:72px;border-radius:50%;object-fit:cover">':'')+'<label>Style or service · Sample prices<select id=styleChoice onchange="service=+this.value;syncLook();updateCalendar()">'+Object.entries(serviceGroups).map(([group,items])=>'<optgroup label="'+group+'">'+Object.entries(items).map(([name,cost])=>'<option value='+services.indexOf(name)+'>'+name+' — $'+team[current].prices[name]+'</option>').join('')+'</optgroup>').join('')+'</select></label><label>Booking nickname · Optional<input id="nickname" maxlength="32" placeholder="Use a demo name" style="display:block;width:100%;padding:10px;border:1px solid #ffffff30;background:#252427;color:white;border-radius:10px;margin-top:6px;font-size:16px"></label><div class=hint>Pay in person · Demo shop</div><div class=tools><button id=favBarber onclick="favorite(String(current))"></button><button id=favCut onclick="favorite(services[service])"></button></div><details id=prefs></details><details class=ratings id=ratingList><summary></summary></details><details id=contact></details><div id=work></div>'+call+'</aside><div id=times>Checking availability…</div></div>')
+ contactForm();extras();renderWork();refresh()
 }
 function chooseLook(){
  if(document.getElementById("styleChoice").disabled)return
- service=services.indexOf(people[current][slide+2])
- document.getElementById('styleChoice').value=service
+ service=services.indexOf(looks()[slide])
+ document.getElementById('styleChoice').value=service;renderWork()
  updateCalendar()
 }
+function syncLook(){
+ const index=looks().indexOf(services[service])
+ if(index>=0)slide=index
+ renderWork()
+}
 function renderWork(){
- const look=people[current][slide+2]
- document.getElementById('work').innerHTML=photo(current+3+slide*3)+'<nav><button aria-label="Previous cut" onclick="showProfile(-1)">←</button><button class=look onclick="chooseLook()">Choose '+look+' · $'+servicePrices[look]+'</button><button aria-label="Next cut" onclick="showProfile(1)">→</button></nav>'
+ const list=looks(),look=list[slide],work=document.getElementById('work')
+ if(!work.children.length){
+  work.innerHTML='<div class="preview" aria-live="polite"></div><nav><button aria-label="Previous cut" onclick="showProfile(-1)">←</button><button class=look onclick="chooseLook()"></button><button aria-label="Next cut" onclick="showProfile(1)">→</button></nav><div class="note">Portfolio · 15 generated style examples</div><div class="strip" aria-label="Haircut previews">'+list.map((name,i)=>'<button class="thumb" onclick="slide='+i+';renderWork()">'+previewPhoto(i)+name+'</button>').join('')+'</div>'
+  const preview=work.querySelector('.preview')
+  let x
+  preview.ontouchstart=e=>x=e.touches[0].clientX
+  preview.ontouchend=e=>{const dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>40)showProfile(dx<0?1:-1)}
+ }
+ work.querySelector('.preview').innerHTML=previewPhoto(slide)+'<span class="caption"><b>'+look+'</b>$'+team[current].prices[look]+'</span><span class="counter">'+(slide+1)+' / '+list.length+'</span>'
+ work.querySelector('.look').textContent=(services[service]===look?'✓ Selected · ':'Choose ')+look
+ const strip=work.querySelector('.strip')
+ Array.from(strip.children).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(slide===i)))
+ const btn=strip.children[slide]
+ strip.scrollLeft+=btn.getBoundingClientRect().left-strip.getBoundingClientRect().left-(strip.clientWidth-btn.clientWidth)/2
 }
 let revision=0,calendar,options
 const hours=Array.from({length:8},(_,i)=>i+10)
-const saved=()=>JSON.parse(localStorage.getItem('chairTickets')||'[]')
+const saved=()=>JSON.parse(localStorage.getItem(ticketKey())||'[]')
 function cleanup(){
  revision++;calendar?.destroy();calendar=null;options=null
 }
 box.addEventListener('close',cleanup)
 function updateCalendar(){
+ markFavorites()
  if(!calendar)return
  calendar.update({...options,service:services[service]+' · $'+prices[service]})
 }
 function lockService(locked){
- document.querySelectorAll('#styleChoice,.look').forEach(el=>el.disabled=locked)
+ document.querySelectorAll('#styleChoice,.look,#nickname').forEach(el=>el.disabled=locked)
 }
 async function refresh(){
  cleanup()
@@ -89,7 +139,7 @@ async function refresh(){
  const taken=await r.json()
  if(n!==revision||!host.isConnected)return
  const days=dates().map(d=>d.toISOString().slice(0,10))
- const booked=Object.fromEntries(days.map(d=>[d,hours.filter(h=>taken.includes(barber+'-'+d+'-'+h)).map(time)]))
+ const booked=Object.fromEntries(days.map(d=>[d,hours.filter(h=>!openHours(team[barber],d).includes(h)||taken.includes(barber+'-'+d+'-'+h)).map(time)]))
  const first=days.find(d=>booked[d].length<hours.length)
  if(!first){host.textContent='Fully booked for the next two weeks. Try another barber.';return}
  options={title:'Choose a date and time',description:'Next 14 days · Pacific time',duration:60,slots:hours.map(time),booked,
@@ -99,18 +149,24 @@ async function refresh(){
  onConfirm:async(date,label)=>{
  const h=hours.find(x=>time(x)===label)
  if(!h||!days.includes(date)||n!==revision)return false
- const item={slot:barber+'-'+date+'-'+h,service:services[service]}
+ const info=details();if(!info)return false
+ if(elBy('refFile').files.length&&elBy('refPreview').hidden){msg.textContent='Wait for your reference photo to load or clear the file.';return false}
+ const item={slot:barber+'-'+date+'-'+h,service:services[service],nickname:document.getElementById('nickname').value.trim()}
  lockService(true);msg.textContent=''
  try{
- const response=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(item)})
+ const response=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json','x-customer':customerKey},body:JSON.stringify({...item,...info,quoted:prices[service],note:elBy('preference').value,reference:elBy('refPreview').hidden?'':elBy('refPreview').src})})
+ if(response.status===422){if(n===revision){lockService(false);msg.textContent='Check the verification code or request another.'}return false}
  if(response.status===409){
- if(n===revision){msg.textContent='Someone just booked this time. Choose another.';lockService(false);refresh()}
+ if(n===revision){msg.textContent='Availability or price changed. Refresh the page and choose again.';lockService(false);refresh()}
  return false
  }
  if(!response.ok)throw Error()
- item.id=(await response.json()).id
- localStorage.chairTickets=JSON.stringify([...saved(),item]);window.dispatchEvent(new Event('booked'))
+ const result=await response.json();item.id=result.id;if(result.callback)item.callback=result.callback
+ item.amount=result.amount;storeTickets([...saved(),item])
  if(n!==revision)return false
+ if(info.optIn)msg.textContent=result.scheduled?'Your text reminder is scheduled.':'Booked, but the text reminder could not be scheduled.'
+ document.getElementById('contact').open=false
+ contactForm();elBy("refFile").value="";elBy("refPreview").hidden=true
  booked[date].push(label)
  return true
  }catch{
@@ -122,5 +178,4 @@ async function refresh(){
  updateCalendar()
  }catch{if(n===revision)host.innerHTML='<button onclick="refresh()">Retry loading availability</button>'}
 }
-ChairCalendar.bookings(document.getElementById('myBookings'),{names:people.map(p=>p[0]),prices:servicePrices,read:saved,book:()=>showProfile()})
-</script></html>
+</script><script src=/member.js></script></html>
