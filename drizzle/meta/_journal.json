@@ -15,6 +15,27 @@
       "when": 1798515016314,
       "tag": "0001_absurd_guardsmen",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798518997864,
+      "tag": "0002_easy_absorbing_man",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798519705612,
+      "tag": "0003_curious_zeigeist",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798521639280,
+      "tag": "0004_fast_roughhouse",
+      "breakpoints": true
     }
   ]
 }

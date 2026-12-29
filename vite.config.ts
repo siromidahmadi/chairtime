@@ -9,6 +9,10 @@ import { connectorPreview } from "./scripts/vite/connector-preview-plugin.mjs";
 const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
   "00000000-0000-4000-8000-000000000000";
 
+const databaseId = process.env.CHAIRTIME_D1_ID?.trim();
+if (databaseId && (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(databaseId) || databaseId === SITE_CREATOR_PLACEHOLDER_DATABASE_ID)) {
+  throw new Error("CHAIRTIME_D1_ID must be a real Cloudflare database UUID");
+}
 const { d1, r2 } = hostingConfig;
 
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.
@@ -22,8 +26,9 @@ const localBindingConfig = {
     ? [
         {
           binding: d1,
-          database_name: "site-creator-d1",
-          database_id: SITE_CREATOR_PLACEHOLDER_DATABASE_ID,
+          database_name: databaseId ? "chairtime-db" : "site-creator-d1",
+          migrations_dir: "drizzle",
+          database_id: databaseId || SITE_CREATOR_PLACEHOLDER_DATABASE_ID,
         },
       ]
     : [],
@@ -90,3 +95,4 @@ export default defineConfig(async ({ command }) => {
     ],
   };
 });
+
