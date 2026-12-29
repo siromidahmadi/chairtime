@@ -1,0 +1,50 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ChairTime — Westside Barber Co.</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09090c;color:#faf9f7;font:16px system-ui;color-scheme:dark}header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header,footer{max-width:1140px;margin:auto;padding:22px 5%;font-size:14px}header{border-bottom:1px solid #ffffff13}strong{font-size:22px;letter-spacing:-1px}strong:before{content:'✂';color:#ff7056;margin-right:9px}button,select{cursor:pointer;color:inherit;background:#ffffff09;border:1px solid #ffffff24;padding:11px 17px;border-radius:12px;font:600 14px system-ui}button:hover{background:#ffffff20}main{text-align:center;padding:clamp(35px,6vh,75px) 0 30px;overflow:hidden;background:radial-gradient(ellipse 48% 45% at 50% 56%,#72201280,transparent),radial-gradient(ellipse 38% 55% at 75% 55%,#41133855,transparent)}
+small{color:#ff947e;font:bold 11px monospace;letter-spacing:2px;text-transform:uppercase}h1{font-size:clamp(40px,6.2vw,82px);letter-spacing:-.063em;line-height:1;margin:16px 0}em{font-style:normal;background:linear-gradient(100deg,#ffb08a,#ff5849);background-clip:text;color:transparent}p,footer{color:#aaa8b1;line-height:1.5}p{margin:12px auto 24px}.deck{--w:min(350px,65vw,41vh);height:calc(var(--w)*1.14);position:relative;perspective:1150px;margin:32px auto 22px;touch-action:pan-y}.card{width:var(--w);height:100%;position:absolute;left:50%;top:0;transform:translateX(-50%);transition:.5s;overflow:hidden;border-radius:25px;padding:0;background:#171416;box-shadow:0 20px 45px #0008;border-color:#ffffff55;text-align:left}.left,.right{filter:brightness(.66);border-color:#ffffff33}.left{transform:translateX(-135%) rotateY(25deg) scale(.84)}.right{transform:translateX(35%) rotateY(-25deg) scale(.84)}.active{z-index:2}.photo{display:block;background-image:url(/team.webp);background-size:300% 300%;aspect-ratio:1}.card .photo{position:absolute;top:0;width:100%}.caption{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:end;padding:8%;background:linear-gradient(transparent 42%,#0c0b0bf2 87%);color:#c2bdbb;font-weight:400}.caption b{font-size:clamp(22px,3vw,31px);letter-spacing:-1px;color:white;margin-bottom:4px}.caption i{position:absolute;right:7%;bottom:9%;font:22px system-ui;color:white}.controls{display:flex;align-items:center;justify-content:center;gap:18px}.arrow{border-radius:50%;width:44px;height:44px;padding:0;font-size:21px}.cta,.cta:hover{background:linear-gradient(#ff7459,#e74432);box-shadow:inset 0 1px #ffffff66,0 5px 24px #ff493333;padding:14px 24px;color:white}.cta:hover{filter:brightness(1.12)}footer{font-size:12px}dialog{width:min(430px,96vw);background:#171619;border:1px solid #ffffff29;border-radius:24px;padding:22px;color:white}dialog::backdrop{background:#030307cf;backdrop-filter:blur(9px)}dialog .photo{border-radius:16px;margin:12px auto;width:min(100%,38vh)}dialog h2{margin:8px 0;letter-spacing:-1px}dialog .cta,select{width:100%;margin-top:16px}select{background:#252427}.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}.slots button{padding:10px 0}.chosen{border-color:coral;background:#fa604035}button:disabled{opacity:.32;cursor:default}#msg{color:#ffa48e} @media(max-width:560px){header button{font-size:12px;padding:10px}main p{font-size:14px}footer{flex-direction:column}.controls{gap:10px}.cta{padding:14px 17px}}
+</style>
+<header><strong>ChairTime</strong><button onclick="tickets()">My appointments</button></header>
+<main><small>Westside Barber Co. · Los Angeles</small><h1>Choose your <em>barber.</em></h1><p>Explore their work and book your next cut.</p><div class=deck id=deck></div>
+<div class=controls><button class=arrow aria-label="Previous barber" onclick="move(-1)">←</button><button class=cta id=profile onclick="showProfile()"></button><button class=arrow aria-label="Next barber" onclick="move(1)">→</button></div></main>
+<footer><span>Mon–Sat &nbsp; 10 AM – 6 PM PT</span><span>Demo shop · No real appointments</span></footer>
+<dialog id=box><nav><small id=titlebar></small><button aria-label="Close" onclick="box.close()">✕</button></nav><section id=panel></section><div id=msg role=status></div></dialog>
+<script>
+const people=[['Alex Rivera','Classic cuts','Low fade','Slick back'],['Jordan Lee','Texture & styling','Textured crop','Modern mullet'],['Miles Brooks','Fades & lineups','Curly fade','Wave taper']]
+let current=0,slide=0,start,day,hour,service,taken=[],busy=false
+const photo=i=>'<span class="photo" style="background-position:'+i%3*50+'% '+Math.floor(i/3)*50+'%"></span>'
+people.forEach(([name,skill],i)=>deck.insertAdjacentHTML('beforeend','<button onclick="pick('+i+')">'+photo(i)+'<span class=caption><b>'+name+'</b>'+skill+'<i>↗</i></span></button>'))
+function move(n){current=(current+n+3)%3;[...deck.children].forEach((el,i)=>el.className='card '+['active','right','left'][(i-current+3)%3]);profile.textContent='View '+people[current][0].split(' ')[0]+'’s profile ↗';slide=0}
+move(0)
+function pick(i){if(i===current)showProfile();else move(i-current)}
+deck.ontouchstart=e=>start=e.touches[0].clientX
+deck.ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>40)move(dx<0?1:-1)}
+document.onkeydown=e=>{let d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){if(!box.open)move(d);else if(titlebar.textContent==='Portfolio')showProfile(d)}}
+function view(title,html){titlebar.textContent=title;panel.innerHTML=html;msg.textContent='';box.showModal()}
+function showProfile(d=0){slide=(slide+d+2)%2;let a=people[current];view('Portfolio','<h2>'+a[0]+'</h2>'+a[1]+photo(current+3+slide*3)+'<nav><button aria-label="Previous cut" onclick="showProfile(-1)">←</button>'+a[slide+2]+' · '+(slide+1)+'/2<button aria-label="Next cut" onclick="showProfile(1)">→</button></nav><button class=cta onclick="book()">Book appointment →</button>')}
+const services=['Cut','Cut + beard','Beard trim'], prices=[30,40,15],api='/api/book'
+const dates=()=>Array.from({length:14},(_,i)=>new Date(Date.parse(new Date().toLocaleDateString('sv-SE',{timeZone:'America/Los_Angeles'}))+(i+1)*86400000)).filter(d=>d.getUTCDay())
+const format=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})
+const time=h=>(h%12||12)+(h<12?' AM':' PM')
+const slot=h=>current+'-'+day+'-'+h
+async function book(){
+ let days=dates();day=days[0].toISOString().slice(0,10);service=0
+ view('Demo booking','<h2>'+people[current][0]+'</h2>Los Angeles · Pacific time<select aria-label="Service" onchange="service=+this.value;slots()">'+services.map((s,i)=>'<option value='+i+'>'+s+' — $'+prices[i]+'</option>').join('')+'</select><select aria-label="Date" onchange="day=this.value;hour=null;slots()">'+days.map(d=>'<option value='+d.toISOString().slice(0,10)+'>'+format(d)+'</option>').join('')+'</select><div id=times>Checking availability…</div>')
+ hour=null;await refresh()
+}
+async function refresh(){try{let r=await fetch(api);if(!r.ok)throw Error();taken=await r.json();if(document.querySelector('#times'))slots()}catch{msg.textContent='Could not load availability. Please reopen booking.'}}
+function slots(){times.innerHTML='<div class=slots>'+Array.from({length:8},(_,i)=>i+10).map(h=>'<button '+(taken.includes(slot(h))?'disabled':'')+' class="'+(hour===h?'chosen':'')+'" onclick="hour='+h+';slots()">'+time(h)+'</button>').join('')+'</div><button class=cta '+(!hour||busy?'disabled':'')+' onclick="reserve()">Confirm demo booking · $'+prices[service]+'</button>'}
+const saved=()=>JSON.parse(localStorage.getItem('chairTickets')||'[]')
+async function reserve(){
+ if(busy||!hour)return
+ busy=true;slots()
+ let item={slot:slot(hour),service:services[service]}
+ try{let r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(item)})
+ if(r.status===409){hour=null;msg.textContent='Someone just took this time. Pick another.';await refresh();return}
+ if(!r.ok)throw Error()
+ item.id=(await r.json()).id;localStorage.chairTickets=JSON.stringify([...saved(),item]);tickets(true)
+ }catch{msg.textContent='Could not verify booking. Check your appointments.'}finally{busy=false;if(document.querySelector('#times'))slots()}}
+function tickets(done=false){
+ view('My appointments','<h2>'+(done?'Demo booking confirmed':'Saved on this device')+'</h2><p>No real appointment or payment. Keep this browser to manage your reservations.</p>')
+ saved().forEach((t,i)=>{let row=document.createElement('p');row.textContent=people[+t.slot[0]][0]+' · '+t.service+' · '+format(new Date(t.slot.slice(2,12)))+' at '+time(+t.slot.slice(-2))+' PT · '+t.id.slice(0,8)+' ';let b=document.createElement('button');b.textContent='Cancel';b.onclick=async()=>{if(!confirm('Cancel this reservation?'))return;try{let r=await fetch(api,{method:'DELETE',headers:{'x-ticket':t.id}});if(!r.ok)throw Error();localStorage.chairTickets=JSON.stringify(saved().filter(x=>x.id!==t.id));tickets()}catch{msg.textContent='Cancellation failed. Try again.'}};row.append(b);panel.append(row)})
+ if(!saved().length)panel.insertAdjacentHTML('beforeend','No appointments yet.')}
+</script></html>
