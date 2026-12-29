@@ -43,12 +43,12 @@ aside{padding:0;border:0;min-width:0}
 #contact p,#smsStatus{font-size:12px;line-height:1.5;margin:10px 0}
 #contact input:not([type=checkbox]){width:100%;padding:10px;border:1px solid #fff3;background:#252427;border-radius:10px;font-size:16px;margin:5px 0}
 </style><link rel="stylesheet" href="/bookings.css">
-<link rel=stylesheet href=/accounts.css><link rel=stylesheet href=/language.css><header><strong>Chair<em>Time</em></strong><nav id=memberNav><button onclick="favoritePanel()">♡ Favorites</button><button id=memberButton onclick="profileDialog()">My profile</button></nav><div id="myBookings"></div><select id="language" dir="ltr" aria-label="Language" translate="no"><option value="en" lang="en">English</option><option value="fa" lang="fa">فارسی</option><option value="es" lang="es">Español</option></select></header><script src="/language.js"></script>
+<link rel=stylesheet href=/accounts.css><link rel=stylesheet href=/language.css><header><strong translate="no" dir="ltr">Chair<em>Time</em></strong><nav id=memberNav><button onclick="favoritePanel()">♡ Favorites</button><button id=memberButton onclick="profileDialog()">My profile</button></nav><div id="myBookings"></div><select id="language" dir="ltr" aria-label="Language" translate="no"><option value="en" lang="en">English</option><option value="fa" lang="fa">فارسی</option><option value="es" lang="es">Español</option></select></header><script src="/language.js"></script>
 <main><h1>Choose your <em>barber.</em></h1><p>Explore their work and choose from 50 cuts and services.</p><div class=deck id=deck></div>
 <div class=controls><button class=arrow aria-label="Previous barber" onclick="move(-1)">←</button><button class=cta id=profile onclick="showProfile()"></button><button class=arrow aria-label="Next barber" onclick="move(1)">→</button></div></main>
 <footer class="staff-links">
-<a class="staff-link" href="/barber.html"><span>Barber sign in</span></a>
-<a class="staff-link" href="/owner"><span>Shop owner</span></a>
+<a class="staff-link" aria-label="Barber sign in" href="/barber.html"><span>Barber sign in</span></a>
+<a class="staff-link" aria-label="Shop owner" href="/owner"><span>Shop owner</span></a>
 </footer>
 <dialog id=box><nav><small id=titlebar></small><button aria-label="Close" onclick="box.close()">✕</button></nav><section id=panel></section><div id=msg role=status></div></dialog>
 <script src="/shared.js"></script><script src="/calendar.js"></script>

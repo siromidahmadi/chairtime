@@ -8,7 +8,7 @@ Language|Idioma|زبان
 Choose your|Elige a tu|آرایشگرت را
 barber.|barbero.|انتخاب کن
 Explore their work and choose from 50 cuts and services.|Explora sus trabajos y elige entre 50 cortes y servicios.|نمونه‌کارها را ببین و از بین ۵۰ مدل مو و خدمت انتخاب کن.
-Barber sign in|Acceso para barberos|ورود آرایشگر
+Barber sign in|Acceso barbero|ورود آرایشگر
 Shop owner|Dueño del local|ورود مدیر سالن
 Previous barber|Barbero anterior|آرایشگر قبلی
 Next barber|Siguiente barbero|آرایشگر بعدی

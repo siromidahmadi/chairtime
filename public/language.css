@@ -39,3 +39,6 @@ header:has(#memberNav) p,main>p{padding-inline:14px}
  .my-info{min-width:0;overflow-wrap:anywhere}
 }
 @media(prefers-reduced-motion:reduce){.staff-link,.staff-link span,.staff-link:before,.staff-link:after{transition:none}}
+html[dir=rtl] header strong[dir=ltr]{text-align:right;font-family:system-ui;letter-spacing:-1px}
+html[dir=rtl] header strong[dir=ltr] em{letter-spacing:inherit}
+@media(max-width:540px){header strong[dir=ltr]{justify-self:start}}
